@@ -5,8 +5,14 @@
     { "src": "/(.*)", "dest": "/index.html" }
   ],
   "functions": {
-    "api/identify.js": "api/identify",
-    "api/config.js": "api/config",
-    "api/plants.js": "api/plants"
+    "api/identify.js": {
+      "runtime": "nodejs18"
+    },
+    "api/config.js": {
+      "runtime": "nodejs18"
+    },
+    "api/plants.js": {
+      "runtime": "nodejs18"
+    }
   }
 }
