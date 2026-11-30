@@ -1,0 +1,12 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "client/dist",
+  "routes": [
+    { "src": "/(.*)", "dest": "/index.html" }
+  ],
+  "functions": {
+    "api/identify.js": "api/identify",
+    "api/config.js": "api/config",
+    "api/plants.js": "api/plants"
+  }
+}

@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FloraVision AI — Stage 04 · Plant identification</title>
+<link rel="stylesheet" href="fonts.css" />
+<style>
+  @font-face{font-family:"Fraunces VF";src:url(fonts/fraunces-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+  @font-face{font-family:"Fraunces VF";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap;}
+  @font-face{font-family:"Inter VF";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--board:#E8E4DA;--ink:#1B2A20;--muted:#5E6A5F;--forest:#143A2B;--botanical:#2F704C;--cream:#F7F4EC;--paper:#FCFBF6;--sage:#DEE8D6;--clay:#A8553A;--gold:#B08D57;--line:rgba(20,58,43,.12);}
+  html{-webkit-font-smoothing:antialiased;}
+  body{background:var(--board);color:var(--ink);font-family:"Inter VF",system-ui,sans-serif;background-image:radial-gradient(900px 500px at 90% -10%,rgba(255,255,255,.7),transparent 60%),radial-gradient(700px 400px at 0% 30%,rgba(255,255,255,.35),transparent 60%);}
+  .page{max-width:1320px;margin:0 auto;padding:40px 28px 80px;}
+
+  .board-head{display:flex;gap:40px;align-items:flex-end;justify-content:space-between;padding:16px 4px 30px;border-bottom:1px solid rgba(27,42,32,.18);margin-bottom:36px;}
+  .board-kicker{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:650;color:#45604C;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .board-kicker::before{content:"";width:26px;height:1px;background:#45604C;}
+  .board-head h1{font-family:"Fraunces VF",Georgia,serif;font-weight:450;font-size:52px;line-height:1;letter-spacing:-.03em;font-variation-settings:"SOFT" 50,"WONK" 1;}
+  .board-head h1 em{font-style:italic;color:#2F704C;}
+  .board-head p{max-width:440px;color:var(--muted);font-size:14px;line-height:1.65;padding-bottom:6px;}
+  .board-head p b{color:#24372A;font-weight:650;}
+  .locked{display:inline-flex;align-items:center;gap:7px;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(47,112,76,.3);color:#2F704C;border-radius:4px;padding:7px 10px;margin-bottom:16px;background:rgba(222,232,214,.5);}
+  .locked i{width:5px;height:5px;border-radius:50%;background:#2F704C;}
+
+  .concept{margin-bottom:54px;}
+  .concept-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:0 4px 14px;}
+  .concept-id{display:flex;align-items:center;gap:14px;}
+  .letter{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:"Fraunces VF",serif;font-size:19px;font-weight:500;border:1px solid rgba(27,42,32,.3);color:#24372A;flex:none;}
+  .concept-id h2{font-family:"Fraunces VF",serif;font-size:24px;font-weight:500;letter-spacing:-.02em;}
+  .concept-id p{font-size:12px;color:var(--muted);margin-top:2px;}
+  .tag{font-size:8.5px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;border:1px solid rgba(27,42,32,.18);border-radius:4px;padding:5px 8px;color:#5B695C;}
+  .tag.green{background:rgba(222,232,214,.7);border-color:rgba(47,112,76,.25);color:#2F704C;}
+
+  .screen{position:relative;width:100%;height:900px;overflow:hidden;border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 30px 70px -38px rgba(20,40,28,.55),0 4px 14px rgba(20,40,28,.08);isolation:isolate;}
+  .screen *{box-sizing:border-box;}
+  .screen img{display:block;}
+  .screen-inner{position:absolute;top:0;left:0;width:1200px;height:900px;transform-origin:top left;background:#F7F4EC;}
+
+  .nav{position:relative;z-index:20;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 44px;background:#F7F4EC;border-bottom:1px solid rgba(20,58,43,.11);}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Fraunces VF",serif;font-size:19px;font-weight:560;letter-spacing:-.02em;color:#143A2B;}
+  .brand .mark{width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#143A2B;color:#F7F4EC;flex:none;}
+  .brand sup{font-family:"Inter VF",sans-serif;font-size:7px;font-weight:700;letter-spacing:.08em;padding:2px 4px;border-radius:3px;transform:translateY(-7px);background:#DEE8D6;color:#143A2B;}
+  .nav-links{display:flex;align-items:center;gap:29px;font-size:12px;font-weight:520;color:#536355;}
+  .nav-links a{color:inherit;text-decoration:none;opacity:.72;}
+  .nav-links a.on{opacity:1;color:#143A2B;}
+  .nav-right{display:flex;align-items:center;gap:11px;}
+  .icon-btn{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(20,58,43,.22);color:#143A2B;opacity:.65;}
+  .avatar{width:31px;height:31px;border-radius:50%;display:grid;place-items:center;font-size:9.5px;font-weight:700;letter-spacing:.04em;background:#143A2B;color:#F0EBDD;}
+
+  .page-head{padding:26px 44px 22px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:8.5px;font-weight:700;letter-spacing:.21em;text-transform:uppercase;color:#2F704C;}
+  .eyebrow .pulse{width:5px;height:5px;border-radius:50%;background:#2F704C;}
+  .page-head h2{font-family:"Fraunces VF",serif;font-size:42px;line-height:1;font-weight:430;letter-spacing:-.03em;color:#143A2B;margin-top:9px;}
+  .page-head h2 em{font-style:italic;color:#2F704C;}
+  .page-head .desc{font-size:12px;line-height:1.6;color:#627061;max-width:360px;margin-top:8px;}
+  .mode-chip{display:inline-flex;align-items:center;gap:6px;font-size:9px;font-weight:650;letter-spacing:.05em;border:1px solid rgba(47,112,76,.25);background:rgba(222,232,214,.55);color:#2F704C;border-radius:4px;padding:7px 10px;white-space:nowrap;}
+  .mode-chip i{width:4px;height:4px;border-radius:50%;background:#2F704C;}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 18px;border-radius:4px;font-size:11.5px;font-weight:630;letter-spacing:.01em;border:1px solid transparent;white-space:nowrap;}
+  .btn svg{width:14px;height:14px;}
+  .btn-primary{background:#143A2B;color:#F7F4EC;}
+  .btn-ghost{border-color:rgba(20,58,43,.24);color:#143A2B;background:transparent;}
+  .btn-soft{background:#DEE8D6;color:#143A2B;}
+  .btn-sm{height:34px;font-size:10.5px;padding:0 12px;border-radius:4px;}
+
+  /* S1 light table */
+  .s1{background:#F7F4EC;}
+  .s1 .page-head{background:linear-gradient(180deg,#EEF1E7,#F7F4EC);border-bottom:1px solid rgba(20,58,43,.08);}
+  .s1 .main{display:grid;grid-template-columns:1fr 388px;gap:18px;padding:18px 44px 26px;}
+  .capture-card{background:#FCFBF6;border:1px solid rgba(20,58,43,.13);border-radius:6px;overflow:hidden;height:572px;display:flex;flex-direction:column;}
+  .tabs{display:flex;gap:2px;padding:5px;background:#F7F4EC;border-bottom:1px solid rgba(20,58,43,.1);}
+  .tab{flex:1;height:34px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:3px;font-size:10.5px;font-weight:600;color:#687767;}
+  .tab.on{background:#143A2B;color:#F7F4EC;}
+  .tab svg{width:13px;height:13px;}
+  .stage{position:relative;flex:1;margin:10px;overflow:hidden;border-radius:3px;background:#132A1D;}
+  .stage>img{width:100%;height:100%;object-fit:cover;}
+  .stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,12,.25),transparent 25%,transparent 70%,rgba(6,20,12,.55));}
+  .live-tag{position:absolute;z-index:3;left:11px;top:11px;display:flex;align-items:center;gap:5px;font-size:7px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#F7F4EC;background:rgba(9,28,17,.48);border:1px solid rgba(255,255,255,.2);padding:5px 7px;border-radius:3px;backdrop-filter:blur(8px);}
+  .live-tag i{width:4px;height:4px;border-radius:50%;background:#A9E6B9;box-shadow:0 0 0 3px rgba(169,230,185,.15);}
+  .corner{position:absolute;z-index:3;width:24px;height:24px;border-color:rgba(247,244,236,.75);border-style:solid;}
+  .corner.tl{left:22px;top:22px;border-width:1px 0 0 1px;}
+  .corner.tr{right:22px;top:22px;border-width:1px 1px 0 0;}
+  .corner.bl{left:22px;bottom:22px;border-width:0 0 1px 1px;}
+  .corner.br{right:22px;bottom:22px;border-width:0 1px 1px 0;}
+  .focus-box{position:absolute;z-index:3;left:47%;top:38%;width:120px;height:92px;border:1px solid rgba(169,230,185,.7);border-radius:2px;box-shadow:0 0 0 1px rgba(6,20,12,.15);}
+  .focus-box::before{content:"In focus";position:absolute;left:-1px;top:-18px;font-size:6.5px;letter-spacing:.14em;text-transform:uppercase;color:#D7EFDC;font-weight:650;}
+  .scanline{position:absolute;z-index:3;left:22px;right:22px;top:32%;height:1px;background:linear-gradient(90deg,transparent,#A9E6B9,transparent);box-shadow:0 0 12px rgba(169,230,185,.5);}
+  .stage-foot{position:absolute;z-index:4;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:13px 14px;}
+  .organ-chips{display:flex;gap:4px;}
+  .organ{font-size:7.5px;font-weight:600;letter-spacing:.03em;color:rgba(247,244,236,.8);border:1px solid rgba(247,244,236,.25);border-radius:3px;padding:5px 7px;backdrop-filter:blur(6px);background:rgba(9,28,17,.2);}
+  .organ.on{background:#F7F4EC;color:#143A2B;border-color:#F7F4EC;}
+  .shutter{width:50px;height:50px;border-radius:50%;border:2px solid #F7F4EC;display:grid;place-items:center;background:rgba(247,244,236,.12);}
+  .shutter i{width:38px;height:38px;border-radius:50%;background:#F7F4EC;display:block;}
+  .capture-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px 12px;}
+  .upload-hint{display:flex;align-items:center;gap:7px;font-size:9px;color:#71806F;}
+  .upload-hint b{color:#2F704C;font-weight:650;}
+  .tool{width:30px;height:30px;border-radius:50%;border:1px solid rgba(20,58,43,.18);display:grid;place-items:center;color:#4C5F50;}
+
+  .result-panel{background:#FCFBF6;border:1px solid rgba(20,58,43,.13);border-radius:6px;height:572px;padding:16px;display:flex;flex-direction:column;}
+  .rp-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid rgba(20,58,43,.1);}
+  .rp-top span{font-size:7.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:750;color:#2F704C;}
+  .rp-top em{font-style:normal;font-size:8px;color:#849182;display:flex;align-items:center;gap:4px;}
+  .rp-top em i{width:4px;height:4px;border-radius:50%;background:#2F704C;}
+  .rp-species{display:flex;gap:12px;align-items:center;padding:14px 0 10px;}
+  .rp-thumb{width:56px;height:56px;border-radius:3px;overflow:hidden;flex:none;}
+  .rp-thumb img{width:100%;height:100%;object-fit:cover;}
+  .rp-name{font-family:"Fraunces VF",serif;font-style:italic;font-size:21px;line-height:1;color:#143A2B;}
+  .rp-common{font-size:9.5px;color:#6E7C6E;margin-top:4px;}
+  .rp-fam{font-size:7.5px;letter-spacing:.12em;text-transform:uppercase;color:#8B978A;margin-top:3px;font-weight:600;}
+  .confidence{display:flex;align-items:center;gap:10px;padding:10px 0 12px;border-bottom:1px solid rgba(20,58,43,.1);}
+  .confidence .num{font-family:"Fraunces VF",serif;font-size:31px;color:#2F704C;line-height:1;}
+  .confidence .num small{font-size:13px;}
+  .confidence .txt{font-size:8.5px;line-height:1.5;color:#7A887B;}
+  .confidence .txt b{display:block;color:#3F5142;font-size:9px;font-weight:650;}
+  .alts{padding:10px 0 0;flex:1;}
+  .alts .lbl{font-size:7px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:#8A9689;margin-bottom:5px;}
+  .alt{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid rgba(20,58,43,.07);}
+  .alt:last-child{border:0;}
+  .alt .n{font-size:9.5px;color:#3A4C3E;font-family:"Fraunces VF",serif;font-style:italic;}
+  .alt .p{font-size:8px;color:#7E8B7D;}
+  .alt .bar{width:52px;height:3px;border-radius:9px;background:#E6EDE3;overflow:hidden;flex:none;}
+  .alt .bar i{display:block;height:100%;background:#8BB49A;border-radius:9px;}
+  .rp-actions{display:flex;flex-direction:column;gap:6px;margin-top:10px;}
+  .rp-actions .row{display:flex;gap:6px;}
+  .rp-actions .btn{flex:1;}
+  .rp-note{font-size:7.5px;line-height:1.5;color:#929E92;text-align:center;margin-top:8px;}
+  .lower-row{display:flex;align-items:center;justify-content:space-between;padding:0 44px 18px;}
+  .samples-strip{display:flex;gap:8px;align-items:center;}
+  .sample{display:flex;align-items:center;gap:6px;padding:5px 8px 5px 5px;border:1px solid rgba(20,58,43,.12);border-radius:4px;background:#FCFBF6;font-size:8px;color:#4C5F50;}
+  .sample img{width:24px;height:24px;border-radius:2px;object-fit:cover;}
+  .sample b{display:block;font-size:8.5px;color:#2E4033;font-weight:600;}
+  .sample span{display:block;font-size:6.5px;color:#8A9689;font-style:italic;}
+  .lower-row .hint{font-size:9px;color:#849182;}
+
+  /* S2 viewfinder */
+  .s2{background:#EEF0E8;}
+  .s2 .nav{background:#F7F4EC;}
+  .s2 .page-head{padding:20px 44px 16px;}
+  .s2 .page-head h2{font-size:36px;}
+  .s2 .main{padding:0 44px 20px;}
+  .s2 .deck{position:relative;height:582px;border-radius:6px;overflow:hidden;background:#07130E;}
+  .s2 .deck>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.84);}
+  .s2 .deck::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,14,8,.4),transparent 22%,transparent 55%,rgba(4,14,8,.78));}
+  .s2 .deck-top{position:relative;z-index:4;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;}
+  .s2 .tabs-dark{display:flex;gap:2px;background:rgba(4,16,9,.42);border:1px solid rgba(255,255,255,.15);border-radius:4px;padding:3px;backdrop-filter:blur(10px);}
+  .s2 .tabs-dark .tab{height:30px;padding:0 14px;border-radius:2px;font-size:9.5px;color:rgba(247,244,236,.68);flex:none;}
+  .s2 .tabs-dark .tab.on{background:#F7F4EC;color:#143A2B;}
+  .s2 .camera-meta{display:flex;align-items:center;gap:6px;font-size:7px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:rgba(247,244,236,.82);background:rgba(4,16,9,.42);border:1px solid rgba(255,255,255,.14);padding:7px 9px;border-radius:3px;backdrop-filter:blur(10px);}
+  .s2 .camera-meta i{width:4px;height:4px;border-radius:50%;background:#A9E6B9;}
+  .s2 .focus{position:absolute;z-index:3;left:37%;top:31%;width:210px;height:190px;border:1px solid rgba(247,244,236,.45);border-radius:3px;}
+  .s2 .focus::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2px;border-radius:50%;background:#F7F4EC;box-shadow:0 0 0 9px rgba(247,244,236,.08);}
+  .s2 .scan{position:absolute;z-index:3;left:36%;right:36%;top:42%;height:1px;background:linear-gradient(90deg,transparent,#A9E6B9,transparent);box-shadow:0 0 14px rgba(169,230,185,.6);}
+  .s2 .deck-bottom{position:absolute;z-index:4;left:0;right:0;bottom:0;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+  .s2 .left-tools{display:flex;gap:8px;align-items:center;}
+  .s2 .round-tool{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(247,244,236,.25);background:rgba(7,25,15,.35);backdrop-filter:blur(8px);color:#F7F4EC;}
+  .s2 .center-shutter{display:flex;flex-direction:column;align-items:center;gap:7px;}
+  .s2 .center-shutter .s{width:62px;height:62px;border-radius:50%;border:2px solid #F7F4EC;display:grid;place-items:center;background:rgba(247,244,236,.1);}
+  .s2 .center-shutter .s i{width:48px;height:48px;border-radius:50%;background:#F7F4EC;display:block;}
+  .s2 .center-shutter span{font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:rgba(247,244,236,.65);font-weight:650;}
+  .s2 .organ-row{display:flex;gap:4px;}
+  .s2 .organ{color:rgba(247,244,236,.8);border-color:rgba(247,244,236,.22);background:rgba(7,25,15,.25);}
+  .s2 .organ.on{background:#F7F4EC;color:#143A2B;}
+  .s2 .result-float{position:absolute;z-index:5;right:18px;top:74px;width:300px;background:rgba(252,251,246,.96);border-radius:6px;border:1px solid rgba(255,255,255,.4);box-shadow:0 30px 60px -20px rgba(0,0,0,.45);backdrop-filter:blur(18px);padding:15px;}
+  .s2 .rf-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid rgba(20,58,43,.1);}
+  .s2 .rf-top span{font-size:7px;letter-spacing:.15em;text-transform:uppercase;font-weight:750;color:#2F704C;}
+  .s2 .rf-top em{font-style:normal;font-size:7px;color:#8A9689;}
+  .s2 .rf-species{display:flex;gap:9px;align-items:center;padding:11px 0;}
+  .s2 .rf-species img{width:42px;height:42px;border-radius:3px;object-fit:cover;}
+  .s2 .rf-name{font-family:"Fraunces VF",serif;font-style:italic;font-size:18px;line-height:1;color:#143A2B;}
+  .s2 .rf-sub{font-size:7.5px;color:#7A887B;margin-top:3px;}
+  .s2 .rf-conf{display:flex;align-items:center;gap:8px;padding:8px 0 10px;border-top:1px solid rgba(20,58,43,.1);border-bottom:1px solid rgba(20,58,43,.1);}
+  .s2 .rf-conf b{font-family:"Fraunces VF",serif;font-size:27px;font-weight:450;color:#2F704C;line-height:1;}
+  .s2 .rf-conf span{font-size:7.5px;line-height:1.45;color:#7C897C;}
+  .s2 .rf-actions{display:flex;gap:5px;margin-top:10px;}
+  .s2 .rf-actions .btn{height:34px;font-size:9.5px;flex:1;padding:0 8px;}
+  .s2 .bottom-row{display:flex;align-items:center;justify-content:space-between;padding-top:12px;}
+  .s2 .sample-row{display:flex;align-items:center;gap:7px;}
+  .s2 .s-label{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#7C897C;font-weight:650;margin-right:2px;}
+  .s2 .sample{background:#FCFBF6;}
+  .s2 .demo-note{display:flex;align-items:center;gap:7px;font-size:8px;color:#8A6E2F;background:#F4ECD9;border:1px solid rgba(176,141,87,.28);border-radius:3px;padding:6px 9px;}
+
+  /* S3 workbench */
+  .s3{background:#F7F4EC;}
+  .s3 .page-head{padding:22px 44px 16px;}
+  .s3 .page-head h2{font-size:38px;}
+  .s3 .main{display:grid;grid-template-columns:248px 1fr 330px;gap:16px;padding:0 44px 22px;height:calc(900px - 68px - 118px);}
+  .s3 .steps{border-right:1px solid rgba(20,58,43,.12);padding-top:8px;}
+  .s3 .step{display:flex;gap:10px;padding:12px 14px 12px 0;position:relative;}
+  .s3 .step:not(:last-child)::after{content:"";position:absolute;left:13px;top:38px;bottom:-6px;width:1px;background:rgba(20,58,43,.14);}
+  .s3 .step .n{width:27px;height:27px;border-radius:50%;border:1px solid rgba(20,58,43,.25);display:grid;place-items:center;font-family:"Fraunces VF",serif;font-size:12px;color:#5B695C;flex:none;background:#F7F4EC;z-index:2;}
+  .s3 .step.on .n{background:#143A2B;color:#F7F4EC;border-color:#143A2B;}
+  .s3 .step h4{font-size:10.5px;font-weight:650;color:#2B3D31;}
+  .s3 .step p{font-size:8.5px;line-height:1.45;color:#839082;margin-top:2px;}
+  .s3 .step.on h4{color:#143A2B;}
+  .s3 .stage-card{background:#FCFBF6;border:1px solid rgba(20,58,43,.13);border-radius:6px;overflow:hidden;display:flex;flex-direction:column;height:100%;}
+  .s3 .stage-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid rgba(20,58,43,.1);}
+  .s3 .stage-top span{font-size:7.5px;letter-spacing:.15em;text-transform:uppercase;font-weight:700;color:#7C897C;}
+  .s3 .stage-body{position:relative;flex:1;margin:10px;overflow:hidden;border-radius:3px;background:#14291D;}
+  .s3 .stage-body img{width:100%;height:100%;object-fit:cover;}
+  .s3 .stage-body::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,20,12,.2),transparent 30%,transparent 65%,rgba(6,20,12,.6));}
+  .s3 .stage-foot{padding:10px 12px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;}
+  .s3 .stage-foot .left{display:flex;align-items:center;gap:8px;}
+  .s3 .stage-foot .thumb{width:34px;height:34px;border-radius:3px;overflow:hidden;}
+  .s3 .stage-foot .thumb img{width:100%;height:100%;object-fit:cover;}
+  .s3 .file-name{font-size:9px;color:#4C5F50;font-weight:600;}
+  .s3 .file-meta{font-size:7.5px;color:#8A9689;margin-top:2px;}
+  .s3 .record{background:#FCFBF6;border:1px solid rgba(20,58,43,.13);border-radius:6px;height:100%;padding:16px;display:flex;flex-direction:column;}
+  .s3 .rec-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:9px;border-bottom:1px solid rgba(20,58,43,.1);}
+  .s3 .rec-top span{font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:#2F704C;}
+  .s3 .rec-no{font-family:"Fraunces VF",serif;font-size:11px;color:#8A9689;font-style:italic;}
+  .s3 .rec-body{padding-top:12px;flex:1;}
+  .s3 .rec-kicker{font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#8A9689;font-weight:650;}
+  .s3 .rec-name{font-family:"Fraunces VF",serif;font-style:italic;font-size:23px;line-height:1.05;color:#143A2B;margin-top:5px;}
+  .s3 .rec-common{font-size:9px;color:#6E7C6E;margin-top:4px;}
+  .s3 .rec-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px;}
+  .s3 .rec-cell{border-top:1px solid rgba(20,58,43,.1);padding-top:7px;}
+  .s3 .rec-cell span{display:block;font-size:6.5px;letter-spacing:.13em;text-transform:uppercase;color:#8A9689;font-weight:650;}
+  .s3 .rec-cell b{display:block;font-size:9.5px;color:#3E5043;font-weight:600;margin-top:3px;line-height:1.35;}
+  .s3 .rec-conf{display:flex;align-items:center;gap:9px;margin-top:13px;padding:9px;border:1px solid rgba(47,112,76,.18);background:rgba(222,232,214,.36);border-radius:3px;}
+  .s3 .rec-conf .num{font-family:"Fraunces VF",serif;font-size:26px;color:#2F704C;line-height:1;}
+  .s3 .rec-conf .txt{font-size:7.5px;line-height:1.45;color:#5F7163;}
+  .s3 .rec-conf .txt b{display:block;font-size:8.5px;color:#2F4A38;font-weight:650;}
+  .s3 .rec-actions{display:flex;flex-direction:column;gap:5px;margin-top:12px;}
+  .s3 .rec-actions .row{display:flex;gap:5px;}
+  .s3 .rec-actions .btn{flex:1;height:38px;font-size:10px;}
+  .s3 .rec-note{font-size:7px;line-height:1.5;color:#909C90;text-align:center;margin-top:7px;}
+  .s3 .footer-note{position:absolute;left:44px;right:44px;bottom:10px;display:flex;justify-content:space-between;font-size:7.5px;color:#8A9689;}
+
+  .notes{display:grid;grid-template-columns:1.1fr 1.1fr 1.4fr;gap:1px;background:rgba(27,42,32,.13);border:1px solid rgba(27,42,32,.13);border-radius:10px;overflow:hidden;margin-top:12px;}
+  .note{background:rgba(255,255,255,.42);padding:14px 16px;}
+  .note span{display:block;font-size:8px;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:#7A8679;margin-bottom:5px;}
+  .note p{font-size:11.5px;line-height:1.55;color:#3C4B3F;}
+  .note p b{font-weight:650;color:#1B2A20;}
+
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin:0 4px 16px;}
+  .section-head .n{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#7A8679;margin-bottom:6px;}
+  .section-head h2{font-family:"Fraunces VF",Georgia,serif;font-size:29px;font-weight:480;letter-spacing:-.025em;}
+  .section-head p{font-size:12.5px;line-height:1.6;color:var(--muted);max-width:430px;}
+  .section-head p b{color:#2F3F32;font-weight:650;}
+
+  .states{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:44px;}
+  .state{border:1px solid rgba(27,42,32,.14);border-radius:10px;background:rgba(255,255,255,.42);padding:14px;min-height:168px;}
+  .state .lab{font-size:7.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:750;color:#7A8679;margin-bottom:8px;}
+  .state h4{font-family:"Fraunces VF",serif;font-size:15px;font-weight:520;margin-bottom:4px;line-height:1.2;}
+  .state p{font-size:10px;line-height:1.55;color:#647264;}
+  .state .mini-chip{display:inline-flex;align-items:center;gap:4px;font-size:7.5px;font-weight:650;border-radius:3px;padding:4px 6px;margin-top:8px;}
+  .state.denied .mini-chip{background:#F6E5E0;color:#8F442F;}
+  .state.loading .mini-chip{background:#DEE8D6;color:#2F704C;}
+  .state.demo .mini-chip{background:#F4ECD9;color:#8A6E2F;}
+  .state.error .mini-chip{background:#F6E5E0;color:#8F442F;}
+
+  .summary{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;border-top:1px solid rgba(27,42,32,.18);padding-top:24px;}
+  .summary h3{font-family:"Fraunces VF",serif;font-size:23px;font-weight:480;letter-spacing:-.02em;margin-bottom:5px;}
+  .summary p{font-size:12.5px;line-height:1.65;color:#5E6A5F;max-width:660px;}
+  .summary p b{color:#24372A;font-weight:650;}
+  .recommend{border:1px solid rgba(47,112,76,.25);background:rgba(222,232,214,.55);border-radius:10px;padding:15px 17px;}
+  .recommend span{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:750;color:#2F704C;}
+  .recommend b{display:block;font-family:"Fraunces VF",serif;font-size:20px;font-weight:500;margin-top:4px;}
+  .recommend p{font-size:10.5px;margin-top:3px;line-height:1.55;color:#4F6454;}
+
+  @media (max-width:1100px){
+    .states{grid-template-columns:1fr 1fr;}
+    .section-head{display:block;}
+    .section-head p{margin-top:8px;}
+    .summary{grid-template-columns:1fr;}
+  }
+  @media (max-width:680px){
+    .page{padding:22px 14px 56px;}
+    .board-head{display:block;}
+    .board-head h1{font-size:38px;}
+    .board-head p{margin-top:16px;}
+    .states{grid-template-columns:1fr;}
+    .notes{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="board-head">
+    <div>
+      <div class="locked"><i></i>Direction A · P1 · T1 · M1 · B3 · L1 + F1</div>
+      <div class="board-kicker">FloraVision AI · Stage 04 of 08</div>
+      <h1>The <em>scanner.</em></h1>
+    </div>
+    <p>Three ways to frame the identification experience. All three use the <b>real camera, file upload and PlantNet workflow</b> — no decorative controls. Choose the feel, then we move to the encyclopedia.</p>
+  </header>
+
+  <!-- S1 -->
+  <section class="concept">
+    <div class="concept-head">
+      <div class="concept-id"><div class="letter">S1</div><div><h2>The Light Table</h2><p>Calm, editorial, specimen-first · result shown as a herbarium sheet</p></div></div>
+      <span class="tag green">Recommended</span>
+    </div>
+    <div class="screen s1">
+      <div class="screen-inner">
+        <nav class="nav">
+          <div class="brand"><span class="mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9"/><path d="M12 14c0-4 3-7 8-7 0 5-3 8-8 8Z"/><path d="M12 11C12 7 9 4 4 4c0 5 3 8 8 8Z"/></svg></span>FloraVision <sup>AI</sup></div>
+          <div class="nav-links"><a href="#">Home</a><a class="on" href="#">Identify</a><a href="#">Explore</a><a href="#">Library</a><a href="#">Map</a></div>
+          <div class="nav-right"><span class="icon-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="avatar">AD</span></div>
+        </nav>
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span class="pulse"></span>AI plant scanner</div>
+            <h2>Put a plant under <em>the lens.</em></h2>
+            <p class="desc">Use your camera or upload a photograph. Choose the plant part for a more accurate match.</p>
+          </div>
+          <span class="mode-chip"><i></i>Live AI · PlantNet</span>
+        </div>
+        <div class="main">
+          <div class="capture-card">
+            <div class="tabs">
+              <span class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>Camera</span>
+              <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 16v3h16v-3"/></svg>Upload</span>
+              <span class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21V9"/><path d="M12 14c0-4 3-7 8-7 0 5-3 8-8 8Z"/><path d="M12 11C12 7 9 4 4 4c0 5 3 8 8 8Z"/></svg>Samples</span>
+            </div>
+            <div class="stage">
+              <img src="/images/hero-fern.jpg" alt="Simulated live camera feed of a fern" />
+              <span class="live-tag"><i></i>Live · environment camera</span>
+              <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+              <div class="focus-box"></div>
+              <div class="scanline"></div>
+              <div class="stage-foot">
+                <div class="organ-chips"><span class="organ on">Auto</span><span class="organ">Leaf</span><span class="organ">Flower</span><span class="organ">Fruit</span></div>
+                <span class="shutter"><i></i></span>
+                <div class="organ-chips"><span class="organ" style="display:grid;place-items:center;width:28px;height:26px;padding:0"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 7h-4l-2-3H10L8 7H4v13h16z"/><path d="M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg></span></div>
+              </div>
+            </div>
+            <div class="capture-tools">
+              <div class="upload-hint"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 16v3h16v-3"/></svg>or <b>browse a photo</b> · JPG, PNG, WEBP</div>
+              <div style="display:flex;gap:6px"><span class="tool"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></span></div>
+            </div>
+          </div>
+          <div class="result-panel">
+            <div class="rp-top"><span>Specimen sheet · result</span><em><i></i>98.4% match</em></div>
+            <div class="rp-species">
+              <div class="rp-thumb"><img src="/images/plants/asplenium-nidus.jpg" alt="Bird's nest fern" /></div>
+              <div><div class="rp-name">Asplenium nidus</div><div class="rp-common">Bird's-nest fern</div><div class="rp-fam">Aspleniaceae</div></div>
+            </div>
+            <div class="confidence"><div class="num">98<small>%</small></div><div class="txt"><b>Strong match</b>1.4 s · PlantNet · leaf</div></div>
+            <div class="alts">
+              <div class="lbl">Other possibilities</div>
+              <div class="alt"><div><div class="n">Asplenium australasicum</div><div class="p">Bird's-nest fern</div></div><div class="bar"><i style="width:46%"></i></div></div>
+              <div class="alt"><div><div class="n">Asplenium antiquum</div><div class="p">Spleenwort</div></div><div class="bar"><i style="width:28%"></i></div></div>
+            </div>
+            <div class="rp-actions">
+              <button class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Save to herbarium</button>
+              <div class="row"><button class="btn btn-ghost btn-sm">Full profile</button><button class="btn btn-ghost btn-sm">Identify another</button></div>
+            </div>
+            <div class="rp-note">Stored only in your browser. Photograph sent to PlantNet for identification.</div>
+          </div>
+        </div>
+        <div class="lower-row">
+          <div class="samples-strip">
+            <span style="font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#849182;font-weight:650">Try a sample</span>
+            <span class="sample"><img src="/images/plants/monstera-deliciosa.jpg" alt="" /><span><b>Monstera</b><span>Monstera deliciosa</span></span></span>
+            <span class="sample"><img src="/images/plants/hibiscus-rosa-sinensis.jpg" alt="" /><span><b>Hibiscus</b><span>Hibiscus rosa-sinensis</span></span></span>
+            <span class="sample"><img src="/images/plants/ocimum-tenuiflorum.jpg" alt="" /><span><b>Tulsi</b><span>Ocimum tenuiflorum</span></span></span>
+            <span class="sample"><img src="/images/plants/musa-paradisiaca.jpg" alt="" /><span><b>Banana</b><span>Musa paradisiaca</span></span></span>
+          </div>
+          <span class="hint">Samples work in both live and demo mode</span>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span>Feel</span><p>A <b>botanical light table</b>: cream, precise, calm. The capture area and the result read as one instrument, not a generic upload form.</p></div>
+      <div class="note"><span>Best for</span><p>Demonstrating the full workflow to judges: capture → choose organ → identify → save. The result sheet is visible immediately, so nothing feels hidden.</p></div>
+      <div class="note"><span>Trade-off</span><p>The least theatrical option, but the most usable. Works naturally on mobile: capture card stacks above the specimen sheet, which becomes a bottom result panel.</p></div>
+    </div>
+  </section>
+
+  <!-- S2 -->
+  <section class="concept">
+    <div class="concept-head">
+      <div class="concept-id"><div class="letter">S2</div><div><h2>The Viewfinder</h2><p>Dark camera deck, luminous focus aids · the most product-like</p></div></div>
+      <span class="tag">Most dramatic</span>
+    </div>
+    <div class="screen s2">
+      <div class="screen-inner">
+        <nav class="nav">
+          <div class="brand"><span class="mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9"/><path d="M12 14c0-4 3-7 8-7 0 5-3 8-8 8Z"/><path d="M12 11C12 7 9 4 4 4c0 5 3 8 8 8Z"/></svg></span>FloraVision <sup>AI</sup></div>
+          <div class="nav-links"><a href="#">Home</a><a class="on" href="#">Identify</a><a href="#">Explore</a><a href="#">Library</a><a href="#">Map</a></div>
+          <div class="nav-right"><span class="icon-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="avatar">AD</span></div>
+        </nav>
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span class="pulse"></span>Plant intelligence, in the field</div>
+            <h2>Point. <em>Identify.</em></h2>
+            <p class="desc">The camera is the interface. Frame a leaf, hold steady, and let the model do the rest.</p>
+          </div>
+          <span class="mode-chip"><i></i>PlantNet · live</span>
+        </div>
+        <div class="main">
+          <div class="deck">
+            <img src="/images/plants/hibiscus-rosa-sinensis.jpg" alt="Simulated camera view of a hibiscus flower" />
+            <div class="deck-top">
+              <div class="tabs-dark"><span class="tab on">Camera</span><span class="tab">Upload</span><span class="tab">Samples</span></div>
+              <span class="camera-meta"><i></i>1080p · rear camera</span>
+            </div>
+            <div class="focus"></div>
+            <div class="scan"></div>
+            <div class="deck-bottom">
+              <div class="left-tools">
+                <span class="round-tool"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 7h-4l-2-3H10L8 7H4v13h16z"/><path d="M12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z"/></svg></span>
+                <div class="organ-row"><span class="organ on">Auto</span><span class="organ">Flower</span></div>
+              </div>
+              <div class="center-shutter"><span class="s"><i></i></span><span>Tap to capture</span></div>
+              <div style="display:flex;gap:8px"><span class="round-tool"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></span></div>
+            </div>
+            <div class="result-float">
+              <div class="rf-top"><span>Identified just now</span><em>1.2 s</em></div>
+              <div class="rf-species"><img src="/images/plants/hibiscus-rosa-sinensis.jpg" alt="" /><div><div class="rf-name">Hibiscus rosa-sinensis</div><div class="rf-sub">Chinese hibiscus · Malvaceae</div></div></div>
+              <div class="rf-conf"><b>94%</b><span><b style="color:#3F5142">High confidence</b><br>Flower · PlantNet</span></div>
+              <div class="rf-actions"><button class="btn btn-primary">Save plant</button><button class="btn btn-ghost">Details</button></div>
+            </div>
+          </div>
+          <div class="bottom-row">
+            <div class="sample-row">
+              <span class="s-label">Samples</span>
+              <span class="sample"><img src="/images/plants/monstera-deliciosa.jpg" alt="" /><span><b>Monstera</b></span></span>
+              <span class="sample"><img src="/images/plants/hibiscus-rosa-sinensis.jpg" alt="" /><span><b>Hibiscus</b></span></span>
+              <span class="sample"><img src="/images/plants/ocimum-tenuiflorum.jpg" alt="" /><span><b>Tulsi</b></span></span>
+              <span class="sample"><img src="/images/plants/musa-paradisiaca.jpg" alt="" /><span><b>Banana</b></span></span>
+            </div>
+            <span class="demo-note"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>Demo mode available when no key is configured</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span>Feel</span><p>Focused and confident: the <b>camera feed fills the page</b>, with mint scan aids and a compact result card. The strongest “AI product” moment.</p></div>
+      <div class="note"><span>Best for</span><p>Live camera demos and mobile. The dark deck makes the green specimen colours sing, and the result card feels like a real-time overlay.</p></div>
+      <div class="note"><span>Trade-off</span><p>More contrast and more code. Upload and samples need their own light states so the page doesn’t become a dark app bolted onto a light site.</p></div>
+    </div>
+  </section>
+
+  <!-- S3 -->
+  <section class="concept">
+    <div class="concept-head">
+      <div class="concept-id"><div class="letter">S3</div><div><h2>The Field Workbench</h2><p>Guided three-step flow · the most explanatory</p></div></div>
+      <span class="tag">Most educational</span>
+    </div>
+    <div class="screen s3">
+      <div class="screen-inner">
+        <nav class="nav">
+          <div class="brand"><span class="mark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9"/><path d="M12 14c0-4 3-7 8-7 0 5-3 8-8 8Z"/><path d="M12 11C12 7 9 4 4 4c0 5 3 8 8 8Z"/></svg></span>FloraVision <sup>AI</sup></div>
+          <div class="nav-links"><a href="#">Home</a><a class="on" href="#">Identify</a><a href="#">Explore</a><a href="#">Library</a><a href="#">Map</a></div>
+          <div class="nav-right"><span class="icon-btn"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="avatar">AD</span></div>
+        </nav>
+        <div class="page-head">
+          <div>
+            <div class="eyebrow"><span class="pulse"></span>Identification workbench</div>
+            <h2>Three steps to a <em>name.</em></h2>
+            <p class="desc">Capture, describe the plant part, then identify. Every step is reversible.</p>
+          </div>
+          <span class="mode-chip"><i></i>Botanical reference attached</span>
+        </div>
+        <div class="main">
+          <div class="steps">
+            <div class="step on"><div class="n">1</div><div><h4>Capture</h4><p>Take a photo or choose one from your device.</p></div></div>
+            <div class="step on"><div class="n">2</div><div><h4>Describe</h4><p>Tell us which part is visible: leaf, flower, fruit.</p></div></div>
+            <div class="step on"><div class="n">3</div><div><h4>Identify</h4><p>We compare the image with a botanical reference.</p></div></div>
+            <div class="step"><div class="n">4</div><div><h4>Preserve</h4><p>Save the record, photo and place to your herbarium.</p></div></div>
+            <div style="margin-top:18px;padding:10px;border:1px solid rgba(20,58,43,.1);border-radius:4px;background:rgba(222,232,214,.28)"><div style="font-size:7px;letter-spacing:.14em;text-transform:uppercase;color:#2F704C;font-weight:750">Photo tip</div><div style="font-size:8px;line-height:1.5;color:#647264;margin-top:3px">Fill the frame with one leaf or flower. Avoid strong backlight and multiple species.</div></div>
+          </div>
+          <div class="stage-card">
+            <div class="stage-top"><span>Step 2 · specimen image</span><span style="font-size:8px;color:#2F704C;font-weight:600">Replace</span></div>
+            <div class="stage-body">
+              <img src="/images/plants/hibiscus-rosa-sinensis.jpg" alt="Hibiscus specimen" />
+              <span class="live-tag" style="left:11px;top:11px"><i></i>Uploaded photograph</span>
+              <div class="stage-foot" style="position:absolute;left:0;right:0;bottom:0;z-index:4">
+                <div class="organ-chips"><span class="organ">Auto</span><span class="organ">Leaf</span><span class="organ on">Flower</span><span class="organ">Fruit</span></div>
+              </div>
+            </div>
+            <div class="stage-foot">
+              <div class="left"><div class="thumb"><img src="/images/plants/hibiscus-rosa-sinensis.jpg" alt="" /></div><div><div class="file-name">hibiscus-photo.jpg</div><div class="file-meta">2.1 MB · 1536 × 1024</div></div></div>
+              <button class="btn btn-primary btn-sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Identify this plant</button>
+            </div>
+          </div>
+          <div class="record">
+            <div class="rec-top"><span>Specimen record</span><span class="rec-no">No. 022</span></div>
+            <div class="rec-body">
+              <div class="rec-kicker">Identified species</div>
+              <div class="rec-name">Hibiscus rosa-sinensis</div>
+              <div class="rec-common">Chinese hibiscus · Shoeblackplant</div>
+              <div class="rec-grid">
+                <div class="rec-cell"><span>Family</span><b>Malvaceae</b></div>
+                <div class="rec-cell"><span>Organ</span><b>Flower</b></div>
+                <div class="rec-cell"><span>Native to</span><b>Vanuatu</b></div>
+                <div class="rec-cell"><span>Source</span><b>PlantNet</b></div>
+              </div>
+              <div class="rec-conf"><div class="num">94%</div><div class="txt"><b>High confidence</b>1.2 s · 3 candidates returned</div></div>
+            </div>
+            <div class="rec-actions">
+              <button class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Save to herbarium</button>
+              <div class="row"><button class="btn btn-ghost btn-sm">Full profile</button><button class="btn btn-ghost btn-sm">New scan</button></div>
+            </div>
+            <div class="rec-note">Photo and notes stay in this browser.</div>
+          </div>
+        </div>
+        <div class="footer-note"><span>Live AI identification via PlantNet</span><span>Not a certified botanical determination</span></div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span>Feel</span><p>A <b>teaching instrument</b>: numbered steps, a specimen record and a clear photo tip. It explains itself without a tutorial.</p></div>
+      <div class="note"><span>Best for</span><p>A school exhibition where judges need to understand the process quickly. Also the easiest to narrate while demonstrating.</p></div>
+      <div class="note"><span>Trade-off</span><p>The most content, the least camera immersion. On mobile the step rail becomes a horizontal progress strip and the record moves below the capture card.</p></div>
+    </div>
+  </section>
+
+  <!-- STATES -->
+  <section>
+    <div class="section-head">
+      <div><div class="n">The honest states</div><h2>What the scanner shows when things go wrong</h2></div>
+      <p>These are real states we will wire — not mock-ups of features that don’t exist. <b>No fake “identified” result on an error.</b></p>
+    </div>
+    <div class="states">
+      <div class="state denied">
+        <div class="lab">Camera unavailable</div>
+        <h4>We can’t reach the camera.</h4>
+        <p>Permission was denied or no camera was found. Explain the browser setting, then offer upload as a working alternative.</p>
+        <span class="mini-chip">Upload a photo instead →</span>
+      </div>
+      <div class="state loading">
+        <div class="lab">Identifying</div>
+        <h4>Comparing leaf and flower features…</h4>
+        <p>Three honest steps based on the real request: preparing the image, comparing botanical features, checking references.</p>
+        <span class="mini-chip">Working · no fake delay</span>
+      </div>
+      <div class="state demo">
+        <div class="lab">Demo mode</div>
+        <h4>No PlantNet API key configured.</h4>
+        <p>A clear banner. Sample specimens still run the full result and save flow using curated records, labelled as demonstration data.</p>
+        <span class="mini-chip">Clearly labelled</span>
+      </div>
+      <div class="state error">
+        <div class="lab">Error</div>
+        <h4>That photo couldn’t be identified.</h4>
+        <p>Show the provider’s message, keep the photo, and let the user retry or change the plant part. Never replace it with a random result.</p>
+        <span class="mini-chip">Retry · keep photo</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="summary">
+    <div>
+      <h3>How to answer</h3>
+      <p>Reply with <b>S1</b>, <b>S2</b> or <b>S3</b> — or a mix, such as “S2 camera deck with S1’s result sheet”. After this, Stage 5 covers the encyclopedia and the plant-card design.</p>
+    </div>
+    <div class="recommend">
+      <span>My recommendation</span>
+      <b>S1 · The Light Table</b>
+      <p>It keeps the editorial language of the site, shows the product and the result together, and adapts most cleanly to mobile. We can borrow the dark viewfinder styling for the camera-only state if you want extra drama.</p>
+    </div>
+  </div>
+
+</div>
+<script>
+  const fit = () => document.querySelectorAll('.screen').forEach(s => {
+    const inner = s.querySelector('.screen-inner');
+    if (!inner) return;
+    const scale = s.clientWidth / 1200;
+    inner.style.transform = `scale(${scale})`;
+    s.style.height = `${900 * scale}px`;
+  });
+  window.addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>

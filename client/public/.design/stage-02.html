@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FloraVision AI — Stage 02 · Palette, type & identity</title>
+<link rel="stylesheet" href="fonts.css" />
+<style>
+  @font-face{font-family:"Fraunces VF";src:url(fonts/fraunces-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+  @font-face{font-family:"Fraunces VF";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap;}
+  @font-face{font-family:"Inter VF";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--board:#E8E4DA;--ink:#1B2A20;--muted:#5E6A5F;--line:rgba(27,42,32,.14);}
+  html{-webkit-font-smoothing:antialiased;}
+  body{background:var(--board);color:var(--ink);font-family:"Inter VF",system-ui,sans-serif;background-image:radial-gradient(900px 500px at 90% -10%,rgba(255,255,255,.7),transparent 60%),radial-gradient(700px 400px at 0% 30%,rgba(255,255,255,.35),transparent 60%);}
+  .page{max-width:1320px;margin:0 auto;padding:40px 28px 80px;}
+
+  .board-head{display:flex;gap:40px;align-items:flex-end;justify-content:space-between;padding:16px 4px 30px;border-bottom:1px solid rgba(27,42,32,.18);margin-bottom:34px;}
+  .board-kicker{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:650;color:#45604C;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .board-kicker::before{content:"";width:26px;height:1px;background:#45604C;}
+  .board-head h1{font-family:"Fraunces VF",Georgia,serif;font-weight:450;font-size:52px;line-height:1;letter-spacing:-.03em;font-variation-settings:"SOFT" 50,"WONK" 1;}
+  .board-head h1 em{font-style:italic;color:#2F704C;}
+  .board-head p{max-width:430px;color:var(--muted);font-size:14px;line-height:1.65;padding-bottom:6px;}
+  .board-head p b{color:#24372A;font-weight:650;}
+  .locked{display:inline-flex;align-items:center;gap:7px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(47,112,76,.3);color:#2F704C;border-radius:99px;padding:7px 11px;margin-bottom:18px;background:rgba(222,232,214,.5);}
+  .locked i{width:5px;height:5px;border-radius:50%;background:#2F704C;}
+
+  .section{margin-bottom:56px;}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin-bottom:18px;padding:0 4px;}
+  .section-head .n{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#7A8679;margin-bottom:6px;}
+  .section-head h2{font-family:"Fraunces VF",Georgia,serif;font-size:30px;font-weight:480;letter-spacing:-.025em;}
+  .section-head p{font-size:12.5px;line-height:1.6;color:var(--muted);max-width:430px;}
+  .section-head p b{color:#2F3F32;font-weight:650;}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+
+  .option{border:1px solid rgba(27,42,32,.14);border-radius:16px;overflow:hidden;background:rgba(255,255,255,.42);}
+  .option-head{padding:14px 16px 13px;border-bottom:1px solid rgba(27,42,32,.1);}
+  .option-head .tagline{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+  .option-head h3{font-family:"Fraunces VF",serif;font-size:19px;font-weight:520;letter-spacing:-.02em;}
+  .option-head .id{font-size:9px;font-weight:750;letter-spacing:.14em;color:#7A8679;border:1px solid rgba(27,42,32,.18);border-radius:5px;padding:3px 5px;}
+  .option-head p{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5;}
+  .rec{display:inline-flex;align-items:center;gap:4px;font-size:7.5px;font-weight:750;letter-spacing:.12em;text-transform:uppercase;background:#143A2B;color:#F3EFE3;border-radius:4px;padding:3px 6px;margin-left:6px;transform:translateY(-2px);}
+
+  /* mini hero */
+  .mini{position:relative;display:grid;grid-template-columns:1fr .92fr;height:244px;overflow:hidden;}
+  .mini .copy{padding:18px 14px 16px 18px;display:flex;flex-direction:column;justify-content:center;}
+  .mini .eyebrow{font-size:6.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:750;margin-bottom:8px;display:flex;align-items:center;gap:5px;}
+  .mini .eyebrow i{width:4px;height:4px;border-radius:50%;background:currentColor;}
+  .mini h4{font-family:"Fraunces VF",serif;font-size:24px;line-height:.94;letter-spacing:-.03em;font-weight:450;font-variation-settings:"SOFT" 50,"WONK" 1;}
+  .mini h4 em{font-style:italic;}
+  .mini .body{font-size:8px;line-height:1.55;margin-top:8px;opacity:.72;max-width:160px;}
+  .mini .btns{display:flex;gap:5px;margin-top:11px;}
+  .mini .b1{font-size:7.5px;font-weight:650;border-radius:99px;padding:6px 10px;color:#FBF7EF;white-space:nowrap;}
+  .mini .b2{font-size:7.5px;font-weight:600;border-radius:99px;padding:5px 9px;border:1px solid currentColor;opacity:.8;white-space:nowrap;}
+  .mini .image{position:relative;overflow:hidden;}
+  .mini .image img{width:100%;height:100%;object-fit:cover;}
+  .mini .image::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(9,25,16,.55));}
+  .mini .chip{position:absolute;z-index:2;left:7px;bottom:7px;right:7px;display:flex;align-items:center;gap:5px;padding:5px 6px;border-radius:6px;font-size:6px;color:#143A2B;background:rgba(251,247,239,.94);box-shadow:0 2px 8px rgba(0,0,0,.15);}
+  .mini .chip b{font-family:"Fraunces VF",serif;font-style:italic;font-size:8px;font-weight:500;}
+  .mini .chip em{margin-left:auto;font-style:normal;font-weight:750;font-size:7px;}
+  .swatches{padding:12px 16px 14px;display:flex;gap:10px;flex-wrap:wrap;}
+  .sw{display:flex;align-items:center;gap:6px;font-size:9px;font-weight:600;letter-spacing:.02em;color:#516053;}
+  .sw i{width:17px;height:17px;border-radius:50%;border:1px solid rgba(0,0,0,.12);display:block;}
+  .note{padding:0 16px 14px;font-size:10px;line-height:1.55;color:#6A786B;}
+  .note b{color:#39493B;}
+
+  /* type specimens */
+  .type-card{padding:0;}
+  .type-body{padding:20px 18px 18px;}
+  .type-body .display{line-height:.92;letter-spacing:-.03em;font-weight:450;}
+  .type-body .display em{font-style:italic;color:#2F704C;}
+  .t1 .display{font-family:"Fraunces VF",serif;font-size:40px;font-variation-settings:"SOFT" 52,"WONK" 1;}
+  .t2 .display{font-family:"Newsreader",Georgia,serif;font-size:42px;font-weight:380;font-variation-settings:"opsz" 48;}
+  .t3 .display{font-family:"Instrument Serif",Georgia,serif;font-size:43px;font-weight:400;letter-spacing:-.015em;}
+  .type-body .sample{font-size:10.5px;line-height:1.65;color:#5D6B5E;margin-top:13px;max-width:260px;}
+  .type-ui{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid rgba(27,42,32,.1);}
+  .type-ui .btn{font-size:9px;font-weight:650;background:#143A2B;color:#F5F0E3;padding:7px 11px;border-radius:99px;white-space:nowrap;}
+  .type-ui .label{font-size:7px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#2F704C;white-space:nowrap;}
+  .t1 .type-ui .label,.t1 .type-ui .btn{font-family:"Inter VF",sans-serif;}
+  .t2 .type-ui .label,.t2 .type-ui .btn{font-family:"DM Sans",sans-serif;}
+  .t3 .type-ui .label,.t3 .type-ui .btn{font-family:"Manrope",sans-serif;}
+  .type-meta{padding:11px 16px;border-top:1px solid rgba(27,42,32,.1);display:flex;justify-content:space-between;gap:10px;font-size:8.5px;color:#778376;font-weight:550;}
+
+  /* brand marks */
+  .mark-card{padding:18px;display:flex;flex-direction:column;}
+  .mark-stage{height:150px;border-radius:12px;background:#F7F4EC;border:1px solid rgba(20,58,43,.1);display:grid;place-items:center;position:relative;overflow:hidden;}
+  .mark-stage.dark{background:#143A2B;}
+  .mark-cap{display:flex;align-items:center;justify-content:space-between;margin-top:12px;}
+  .mark-cap h4{font-family:"Fraunces VF",serif;font-size:16px;font-weight:520;}
+  .mark-cap span{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#7C887B;font-weight:700;}
+  .mark-card p{font-size:10.5px;line-height:1.55;color:#647264;margin-top:6px;}
+
+  /* buttons */
+  .button-card{padding:18px;background:#F7F4EC;border-radius:12px;border:1px solid rgba(20,58,43,.1);}
+  .button-demo{height:152px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;}
+  .dbtn{display:inline-flex;align-items:center;gap:7px;height:46px;padding:0 22px;font-size:12px;font-weight:620;cursor:pointer;transition:all .18s ease;}
+  .dbtn svg{width:14px;height:14px;}
+  .dbtn.primary{background:#143A2B;color:#F7F4EC;}
+  .dbtn.secondary{background:transparent;color:#143A2B;border:1px solid rgba(20,58,43,.28);}
+  .pill .dbtn{border-radius:999px;}
+  .soft .dbtn{border-radius:13px;}
+  .edit .dbtn{border-radius:4px;}
+  .button-card:hover .dbtn.primary{transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(20,58,43,.55);}
+  .button-card:hover .dbtn.secondary{background:rgba(20,58,43,.05);}
+  .button-meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px;}
+  .button-meta h4{font-family:"Fraunces VF",serif;font-size:16px;font-weight:520;}
+  .button-meta span{font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:#7C887B;font-weight:700;}
+  .button-card p{font-size:10.5px;color:#647264;margin-top:6px;line-height:1.55;}
+
+  .choice-summary{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;border-top:1px solid rgba(27,42,32,.18);padding-top:24px;margin-top:8px;}
+  .choice-summary h3{font-family:"Fraunces VF",serif;font-size:24px;font-weight:480;letter-spacing:-.02em;margin-bottom:6px;}
+  .choice-summary p{font-size:12.5px;line-height:1.65;color:#5E6A5F;max-width:680px;}
+  .choice-summary p b{color:#24372A;font-weight:650;}
+  .recommend{border:1px solid rgba(47,112,76,.25);background:rgba(222,232,214,.55);border-radius:14px;padding:16px 18px;}
+  .recommend span{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:750;color:#2F704C;}
+  .recommend b{display:block;font-family:"Fraunces VF",serif;font-size:21px;font-weight:500;margin-top:5px;letter-spacing:-.01em;}
+  .recommend p{font-size:10.5px;margin-top:4px;line-height:1.55;color:#4F6454;}
+  .awaiting{display:flex;justify-content:flex-end;margin-top:18px;}
+
+  @media (max-width:1100px){
+    .grid3{grid-template-columns:1fr 1fr;}
+    .section-head{display:block;}
+    .section-head p{margin-top:8px;}
+    .choice-summary{grid-template-columns:1fr;}
+  }
+  @media (max-width:680px){
+    .page{padding:22px 14px 56px;}
+    .board-head{display:block;}
+    .board-head h1{font-size:38px;}
+    .board-head p{margin-top:16px;}
+    .grid3{grid-template-columns:1fr;}
+    .mini{height:270px;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="board-head">
+    <div>
+      <div class="locked"><i></i>Direction A selected</div>
+      <div class="board-kicker">FloraVision AI · Stage 02 of 08</div>
+      <h1>Now the <em>finish.</em></h1>
+    </div>
+    <p>These options all live inside <b>The Living Herbarium</b>. Pick one from each row — or simply reply with the recommended set. Nothing is built until you confirm.</p>
+  </header>
+
+  <!-- PALETTES -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="n">01 — Colour</div>
+        <h2>Three botanical palettes</h2>
+      </div>
+      <p>The same screen, recoloured. Each palette is checked for <b>WCAG AA text contrast</b>; clay and rust are accents only, never body text.</p>
+    </div>
+
+    <div class="grid3">
+
+      <!-- P1 -->
+      <article class="option">
+        <div class="option-head">
+          <div class="tagline"><h3>Kew Garden</h3><span class="id">P1 <span class="rec">Recommended</span></span></div>
+          <p>Deep forest, cool botanical green, warm paper</p>
+        </div>
+        <div class="mini" style="background:#F7F4EC;color:#182B21">
+          <div class="copy">
+            <div class="eyebrow" style="color:#2F704C"><i></i>AI-powered botany</div>
+            <h4>Every leaf<br>has a <em style="color:#2F704C">story.</em></h4>
+            <p class="body">Identify any plant from a single photograph.</p>
+            <div class="btns"><span class="b1" style="background:#143A2B">Scan a plant</span><span class="b2" style="color:#143A2B">Explore</span></div>
+          </div>
+          <div class="image">
+            <img src="/images/hero-monstera.jpg" alt="" />
+            <div class="chip"><b>Monstera adansonii</b><em>98%</em></div>
+          </div>
+        </div>
+        <div class="swatches">
+          <span class="sw"><i style="background:#143A2B"></i>Forest</span>
+          <span class="sw"><i style="background:#2F704C"></i>Botanical</span>
+          <span class="sw"><i style="background:#F7F4EC"></i>Cream</span>
+          <span class="sw"><i style="background:#DEE8D6"></i>Sage</span>
+          <span class="sw"><i style="background:#A8553A"></i>Clay</span>
+        </div>
+        <p class="note"><b>Most credible and versatile.</b> The existing palette, slightly deepened. Excellent contrast, works across every page and keeps photographs dominant.</p>
+      </article>
+
+      <!-- P2 -->
+      <article class="option">
+        <div class="option-head">
+          <div class="tagline"><h3>Eucalyptus Press</h3><span class="id">P2</span></div>
+          <p>Cooler, softer, more contemporary</p>
+        </div>
+        <div class="mini" style="background:#F4F1E9;color:#14251F">
+          <div class="copy">
+            <div class="eyebrow" style="color:#3F6B58"><i></i>AI-powered botany</div>
+            <h4>Every leaf<br>has a <em style="color:#3F6B58">story.</em></h4>
+            <p class="body">Identify any plant from a single photograph.</p>
+            <div class="btns"><span class="b1" style="background:#0F2A24">Scan a plant</span><span class="b2" style="color:#0F2A24">Explore</span></div>
+          </div>
+          <div class="image">
+            <img src="/images/hero-fern.jpg" alt="" />
+            <div class="chip"><b>Asplenium nidus</b><em>96%</em></div>
+          </div>
+        </div>
+        <div class="swatches">
+          <span class="sw"><i style="background:#0F2A24"></i>Ink</span>
+          <span class="sw"><i style="background:#3F6B58"></i>Eucalyptus</span>
+          <span class="sw"><i style="background:#F4F1E9"></i>Chalk</span>
+          <span class="sw"><i style="background:#DDE7DE"></i>Mist</span>
+          <span class="sw"><i style="background:#B08D57"></i>Ochre</span>
+        </div>
+        <p class="note"><b>More muted and modern.</b> A grey-green calm that feels like pressed specimens. Slightly less contrast between cream and sage; ochre is a quieter accent.</p>
+      </article>
+
+      <!-- P3 -->
+      <article class="option">
+        <div class="option-head">
+          <div class="tagline"><h3>Olive &amp; Terra</h3><span class="id">P3</span></div>
+          <p>Warmest, most tactile, field-guide feel</p>
+        </div>
+        <div class="mini" style="background:#F5F0E3;color:#2A2419">
+          <div class="copy">
+            <div class="eyebrow" style="color:#A65B3A"><i></i>AI-powered botany</div>
+            <h4>Every leaf<br>has a <em style="color:#556B3F">story.</em></h4>
+            <p class="body">Identify any plant from a single photograph.</p>
+            <div class="btns"><span class="b1" style="background:#26301F">Scan a plant</span><span class="b2" style="color:#26301F">Explore</span></div>
+          </div>
+          <div class="image">
+            <img src="/images/plants/magnolia-campbellii.jpg" alt="" />
+            <div class="chip"><b>Magnolia campbellii</b><em>97%</em></div>
+          </div>
+        </div>
+        <div class="swatches">
+          <span class="sw"><i style="background:#26301F"></i>Ink</span>
+          <span class="sw"><i style="background:#556B3F"></i>Olive</span>
+          <span class="sw"><i style="background:#F5F0E3"></i>Parchment</span>
+          <span class="sw"><i style="background:#E6DCC4"></i>Straw</span>
+          <span class="sw"><i style="background:#A65B3A"></i>Rust</span>
+        </div>
+        <p class="note"><b>Most characterful.</b> A sunlit, paper-and-clay identity. Beautiful for cards and maps, but the warm background is harder to keep crisp on data-dense screens.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- TYPOGRAPHY -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="n">02 — Typography</div>
+        <h2>Three type pairings</h2>
+      </div>
+      <p>Same words, same size. The display face carries the personality; the sans keeps labels, forms and long text effortless.</p>
+    </div>
+
+    <div class="grid3">
+      <article class="option t1">
+        <div class="type-body">
+          <div class="display">Every leaf<br>has a <em>story.</em></div>
+          <p class="sample">A variable serif with botanical softness and a confident italic. Designed for long, readable display lines.</p>
+          <div class="type-ui"><span class="btn">Scan a plant</span><span class="label">Species · Family</span></div>
+        </div>
+        <div class="type-meta"><span>Fraunces · display</span><span>Inter · UI <b style="color:#2F704C">Recommended</b></span></div>
+      </article>
+
+      <article class="option t2">
+        <div class="type-body">
+          <div class="display">Every leaf<br>has a <em>story.</em></div>
+          <p class="sample">A literary news serif with a lighter, more journal-like voice. Feels closer to a printed field guide.</p>
+          <div class="type-ui"><span class="btn">Scan a plant</span><span class="label">Species · Family</span></div>
+        </div>
+        <div class="type-meta"><span>Newsreader · display</span><span>DM Sans · UI</span></div>
+      </article>
+
+      <article class="option t3">
+        <div class="type-body">
+          <div class="display">Every leaf<br>has a <em>story.</em></div>
+          <p class="sample">A high-contrast display serif with more drama and a fashion-editorial edge. Best used sparingly.</p>
+          <div class="type-ui"><span class="btn">Scan a plant</span><span class="label">Species · Family</span></div>
+        </div>
+        <div class="type-meta"><span>Instrument Serif · display</span><span>Manrope · UI</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BRAND -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="n">03 — Identity</div>
+        <h2>The maker's mark</h2>
+      </div>
+      <p>The logo appears in the header, footer, favicon and saved-plant stamp. Each option is shown on paper and on forest green.</p>
+    </div>
+
+    <div class="grid3">
+      <article class="option mark-card">
+        <div class="mark-stage">
+          <svg viewBox="0 0 48 48" width="70" height="70" aria-hidden="true" style="color:#143A2B">
+            <circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".35"/>
+            <path d="M24 38c0-9 4.5-15.5 13-19-1 10.5-5.6 16.4-13 19Z" fill="currentColor" opacity=".92"/>
+            <path d="M24 38C18.5 33 14.4 27.4 13 19c8.6 3.1 12.1 9.4 11 19Z" fill="currentColor" opacity=".55"/>
+            <path d="M24 38V23" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>
+            <path d="M11 11.5 37 37" stroke="currentColor" stroke-width="1" opacity=".25" stroke-dasharray="1.5 4"/>
+            <circle cx="35.5" cy="13.5" r="2.4" fill="currentColor" opacity=".8"/>
+          </svg>
+        </div>
+        <div class="mark-cap"><h4>Specimen seal</h4><span>M1 · Recommended</span></div>
+        <p>The current mark, refined: two leaves inside a specimen ring. Distinctive, botanical and works at 16 px as a favicon.</p>
+      </article>
+
+      <article class="option mark-card">
+        <div class="mark-stage dark">
+          <svg viewBox="0 0 64 64" width="84" height="84" aria-hidden="true" style="color:#F3EFE3">
+            <path d="M32 6c14.4 0 26 11.6 26 26S46.4 58 32 58 6 46.4 6 32 17.6 6 32 6Z" fill="none" stroke="#9FC5AA" stroke-width="1.1" opacity=".55"/>
+            <path d="M32 54c-1.3-9.5 1.4-18 8-24" fill="none" stroke="#9FC5AA" stroke-width="1" opacity=".65"/>
+            <text x="32" y="39" text-anchor="middle" font-family="Fraunces VF, Georgia, serif" font-size="24" font-style="italic" fill="currentColor">FV</text>
+          </svg>
+        </div>
+        <div class="mark-cap"><h4>Herbarium monogram</h4><span>M2</span></div>
+        <p>An italic FV inside a fine botanical ring. More app-like and compact; less immediately leafy without the name beside it.</p>
+      </article>
+
+      <article class="option mark-card">
+        <div class="mark-stage">
+          <div style="display:flex;align-items:center;gap:9px;color:#143A2B">
+            <svg viewBox="0 0 40 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="1.35" aria-hidden="true">
+              <path d="M20 35V14"/><path d="M20 23c0-6 4.5-10 11-10 0 7-4.5 11-11 11Z"/><path d="M20 18c0-6-4.5-10-11-10 0 7 4.5 11 11 11Z"/>
+            </svg>
+            <span style="font-family:'Fraunces VF',serif;font-size:25px;letter-spacing:-.04em">Flora<span style="font-style:italic">Vision</span></span>
+          </div>
+        </div>
+        <div class="mark-cap"><h4>Living wordmark</h4><span>M3</span></div>
+        <p>A delicate three-leaf stem set directly against the name. Quiet and elegant; it loses detail at favicon size.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <div class="n">04 — Controls</div>
+        <h2>Button and corner language</h2>
+      </div>
+      <p>All options are 46–52 px tall for comfortable touch. Hover: a 1 px lift and a soft botanical shadow.</p>
+    </div>
+
+    <div class="grid3">
+      <article class="option button-card pill">
+        <div class="button-demo">
+          <span class="dbtn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>Scan a plant</span>
+          <span class="dbtn secondary">Explore the atlas</span>
+        </div>
+        <div class="button-meta"><h4>Pill</h4><span>B1 · Recommended</span></div>
+        <p>Fully rounded, friendly and unmistakably tappable. The current language; pairs naturally with the arch image and circular seal.</p>
+      </article>
+
+      <article class="option button-card soft">
+        <div class="button-demo">
+          <span class="dbtn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>Scan a plant</span>
+          <span class="dbtn secondary">Explore the atlas</span>
+        </div>
+        <div class="button-meta"><h4>Soft rectangle</h4><span>B2</span></div>
+        <p>13 px corners: calmer and more product-like. Gives the screen a slightly more technical, app-first feel.</p>
+      </article>
+
+      <article class="option button-card edit">
+        <div class="button-demo">
+          <span class="dbtn primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>Scan a plant</span>
+          <span class="dbtn secondary">Explore the atlas</span>
+        </div>
+        <div class="button-meta"><h4>Editorial</h4><span>B3</span></div>
+        <p>4 px corners: sharp, printed, archival. Striking with the serif, but less comfortable as a large mobile tap target.</p>
+      </article>
+    </div>
+  </section>
+
+  <div class="choice-summary">
+    <div>
+      <h3>How to answer</h3>
+      <p>Reply with any combination, for example <b>“P1 · T1 · M1 · B1”</b>. If you prefer to keep the current identity and only refine it, say <b>“keep the current set”</b>. Nothing below is final until you choose.</p>
+    </div>
+    <div class="recommend">
+      <span>My recommendation</span>
+      <b>P1 · T1 · M1 · B1</b>
+      <p>Kew Garden palette, Fraunces + Inter, specimen seal, pill buttons. Maximum legibility, strongest photography, and the most timeless at exhibition scale.</p>
+    </div>
+  </div>
+  <div class="awaiting"><span class="locked" style="margin:0"><i></i>Awaiting your selection</span></div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FloraVision AI — Stage 03 · Homepage & hero</title>
+<link rel="stylesheet" href="fonts.css" />
+<style>
+  @font-face{font-family:"Fraunces VF";src:url(fonts/fraunces-normal.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+  @font-face{font-family:"Fraunces VF";src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:100 900;font-style:italic;font-display:swap;}
+  @font-face{font-family:"Inter VF";src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;}
+
+  *{box-sizing:border-box;margin:0;padding:0;}
+  :root{--board:#E8E4DA;--ink:#1B2A20;--muted:#5E6A5F;--forest:#143A2B;--botanical:#2F704C;--cream:#F7F4EC;--sage:#DEE8D6;--clay:#A8553A;}
+  html{-webkit-font-smoothing:antialiased;}
+  body{background:var(--board);color:var(--ink);font-family:"Inter VF",system-ui,sans-serif;background-image:radial-gradient(900px 500px at 90% -10%,rgba(255,255,255,.7),transparent 60%),radial-gradient(700px 400px at 0% 30%,rgba(255,255,255,.35),transparent 60%);}
+  .page{max-width:1320px;margin:0 auto;padding:40px 28px 80px;}
+
+  .board-head{display:flex;gap:40px;align-items:flex-end;justify-content:space-between;padding:16px 4px 30px;border-bottom:1px solid rgba(27,42,32,.18);margin-bottom:36px;}
+  .board-kicker{font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;font-weight:650;color:#45604C;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .board-kicker::before{content:"";width:26px;height:1px;background:#45604C;}
+  .board-head h1{font-family:"Fraunces VF",Georgia,serif;font-weight:450;font-size:52px;line-height:1;letter-spacing:-.03em;font-variation-settings:"SOFT" 50,"WONK" 1;}
+  .board-head h1 em{font-style:italic;color:#2F704C;}
+  .board-head p{max-width:430px;color:var(--muted);font-size:14px;line-height:1.65;padding-bottom:6px;}
+  .board-head p b{color:#24372A;font-weight:650;}
+  .locked{display:inline-flex;align-items:center;gap:7px;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border:1px solid rgba(47,112,76,.3);color:#2F704C;border-radius:4px;padding:7px 10px;margin-bottom:16px;background:rgba(222,232,214,.5);}
+  .locked i{width:5px;height:5px;border-radius:50%;background:#2F704C;}
+
+  .concept{margin-bottom:52px;}
+  .concept-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:0 4px 14px;}
+  .concept-id{display:flex;align-items:center;gap:14px;}
+  .letter{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:"Fraunces VF",serif;font-size:18px;font-weight:500;border:1px solid rgba(27,42,32,.3);color:#24372A;flex:none;}
+  .concept-id h2{font-family:"Fraunces VF",serif;font-size:24px;font-weight:500;letter-spacing:-.02em;}
+  .concept-id p{font-size:12px;color:var(--muted);margin-top:2px;}
+  .tag{font-size:8.5px;font-weight:750;letter-spacing:.13em;text-transform:uppercase;border:1px solid rgba(27,42,32,.18);border-radius:4px;padding:5px 8px;color:#5B695C;}
+  .tag.green{background:rgba(222,232,214,.7);border-color:rgba(47,112,76,.25);color:#2F704C;}
+
+  .screen{position:relative;width:100%;height:740px;overflow:hidden;border-radius:16px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 30px 70px -38px rgba(20,40,28,.55),0 4px 14px rgba(20,40,28,.08);isolation:isolate;}
+  .screen *{box-sizing:border-box;}
+  .screen img{display:block;}
+  .screen-inner{position:absolute;top:0;left:0;width:1200px;height:740px;transform-origin:top left;}
+
+  .nav{position:relative;z-index:20;height:70px;display:flex;align-items:center;justify-content:space-between;padding:0 46px;background:#F7F4EC;border-bottom:1px solid rgba(20,58,43,.11);}
+  .brand{display:flex;align-items:center;gap:10px;font-family:"Fraunces VF",serif;font-size:19px;font-weight:560;letter-spacing:-.02em;color:#143A2B;}
+  .brand .mark{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#143A2B;color:#F7F4EC;flex:none;}
+  .brand sup{font-family:"Inter VF",sans-serif;font-size:7.5px;font-weight:700;letter-spacing:.08em;padding:2px 4px;border-radius:4px;transform:translateY(-7px);background:#DEE8D6;color:#143A2B;}
+  .nav-links{display:flex;align-items:center;gap:30px;font-size:12.5px;font-weight:520;color:#536355;}
+  .nav-links a{color:inherit;text-decoration:none;opacity:.75;}
+  .nav-links a.on{opacity:1;color:#143A2B;}
+  .nav-right{display:flex;align-items:center;gap:12px;}
+  .icon-btn{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(20,58,43,.25);color:#143A2B;opacity:.65;}
+  .avatar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:700;letter-spacing:.04em;background:#143A2B;color:#F0EBDD;}
+  .hero{position:relative;z-index:5;height:calc(100% - 70px);}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#2F704C;}
+  .eyebrow .pulse{width:5px;height:5px;border-radius:50%;background:#2F704C;}
+  .h1{font-family:"Fraunces VF",Georgia,serif;font-weight:420;letter-spacing:-.035em;font-variation-settings:"SOFT" 48,"WONK" 1;color:#143A2B;}
+  .h1 em{font-style:italic;font-weight:380;color:#2F704C;}
+  .body{font-size:13.5px;line-height:1.68;color:#4E5D50;}
+  .actions{display:flex;align-items:center;gap:10px;}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 20px;border-radius:4px;font-size:12px;font-weight:620;letter-spacing:.01em;border:1px solid transparent;white-space:nowrap;}
+  .btn svg{width:14px;height:14px;}
+  .btn-primary{background:#143A2B;color:#F7F4EC;}
+  .btn-ghost{border-color:rgba(20,58,43,.25);color:#143A2B;}
+  .meta{display:flex;align-items:center;gap:18px;font-size:9px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:#7A887B;}
+  .meta b{font-weight:750;color:#143A2B;font-size:11px;letter-spacing:0;margin-right:3px;}
+
+  /* ── L1 arch split ─────────────────────────── */
+  .l1 .hero{display:grid;grid-template-columns:1.02fr .98fr;padding-left:64px;}
+  .l1 .copy{align-self:center;padding:8px 48px 36px 0;max-width:590px;}
+  .l1 .eyebrow{margin-bottom:22px;}
+  .l1 .h1{font-size:82px;line-height:.92;}
+  .l1 .body{max-width:398px;margin-top:22px;}
+  .l1 .actions{margin-top:28px;}
+  .l1 .meta{margin-top:30px;}
+  .l1 .plate{position:relative;margin:18px 42px 18px 0;border-radius:150px 150px 5px 5px;overflow:hidden;background:#20372A;}
+  .l1 .plate>img{width:100%;height:100%;object-fit:cover;}
+  .l1 .plate::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,26,17,.12),transparent 35%,transparent 62%,rgba(8,22,14,.66));}
+  .l1 .plate-tag{position:absolute;z-index:3;top:20px;left:20px;display:flex;align-items:center;gap:6px;font-size:8px;letter-spacing:.18em;font-weight:700;color:#F6F1E2;background:rgba(12,30,19,.42);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.22);padding:7px 10px;border-radius:4px;}
+  .l1 .plate-cap{position:absolute;z-index:3;bottom:18px;right:20px;color:rgba(255,255,255,.74);font-size:8px;letter-spacing:.13em;text-transform:uppercase;font-weight:600;text-align:right;line-height:1.6;}
+  .l1 .id-card{position:absolute;z-index:4;left:-32px;bottom:52px;width:292px;background:rgba(252,249,241,.97);backdrop-filter:blur(14px);border:1px solid rgba(20,58,43,.12);border-radius:5px;padding:14px;box-shadow:0 18px 40px -20px rgba(10,32,20,.55);}
+  .l1 .id-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .l1 .id-top span{font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:750;color:#2F704C;}
+  .l1 .id-top .live{display:flex;align-items:center;gap:4px;color:#6C7969;letter-spacing:.06em;font-size:7px;font-weight:600;text-transform:none;}
+  .l1 .id-top .live i{width:4px;height:4px;border-radius:50%;background:#2F704C;}
+  .l1 .id-row{display:flex;gap:11px;align-items:center;}
+  .l1 .thumb{width:46px;height:46px;overflow:hidden;flex:none;border-radius:3px;}
+  .l1 .thumb img{width:100%;height:100%;object-fit:cover;}
+  .l1 .id-name{font-family:"Fraunces VF",serif;font-size:16px;font-style:italic;line-height:1.1;color:#143A2B;}
+  .l1 .id-common{font-size:9px;color:#718071;margin-top:3px;}
+  .l1 .conf{display:flex;align-items:baseline;gap:3px;margin-left:auto;}
+  .l1 .conf b{font-family:"Fraunces VF",serif;font-size:19px;font-weight:500;color:#2F704C;}
+  .l1 .conf span{font-size:7px;color:#8B978A;}
+
+  /* ── L2 framed full-bleed ──────────────────── */
+  .l2 .hero{padding:0 20px 20px;}
+  .l2 .frame{position:relative;height:100%;border-radius:12px;overflow:hidden;background:#0F2419;}
+  .l2 .frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+  .l2 .frame::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,24,15,.94) 0%,rgba(7,24,15,.82) 36%,rgba(7,24,15,.25) 70%,rgba(7,24,15,.15) 100%),linear-gradient(0deg,rgba(7,24,15,.5),transparent 45%);}
+  .l2 .copy{position:relative;z-index:3;max-width:610px;padding:56px 0 0 54px;color:#F7F4EC;}
+  .l2 .eyebrow{color:#A9D4B4;margin-bottom:22px;}
+  .l2 .eyebrow .pulse{background:#A9D4B4;box-shadow:0 0 0 4px rgba(169,212,180,.16);}
+  .l2 .h1{font-size:87px;line-height:.92;color:#F7F4EC;}
+  .l2 .h1 em{color:#B9DEC2;}
+  .l2 .body{color:rgba(240,244,233,.72);max-width:390px;margin-top:22px;font-size:14px;}
+  .l2 .actions{margin-top:30px;}
+  .l2 .btn-primary{background:#F7F4EC;color:#143A2B;}
+  .l2 .btn-ghost{border-color:rgba(247,244,236,.42);color:#F7F4EC;background:rgba(247,244,236,.04);}
+  .l2 .specimen-bar{position:absolute;z-index:4;left:54px;right:54px;bottom:34px;display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid rgba(247,244,236,.18);background:rgba(10,32,20,.42);backdrop-filter:blur(16px);border-radius:5px;}
+  .l2 .specimen-bar .thumb{width:42px;height:42px;border-radius:3px;overflow:hidden;flex:none;}
+  .l2 .specimen-bar .thumb img{width:100%;height:100%;object-fit:cover;}
+  .l2 .specimen-bar .sci{font-family:"Fraunces VF",serif;font-style:italic;font-size:15px;color:#F7F4EC;line-height:1;}
+  .l2 .specimen-bar .sub{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:rgba(240,244,233,.5);margin-top:4px;font-weight:600;}
+  .l2 .specimen-bar .score{margin-left:auto;display:flex;align-items:center;gap:14px;}
+  .l2 .specimen-bar .score span{font-size:8.5px;color:rgba(240,244,233,.52);letter-spacing:.06em;}
+  .l2 .specimen-bar .score b{font-family:"Fraunces VF",serif;font-size:25px;font-weight:450;color:#B9DEC2;}
+  .l2 .stat-row{position:absolute;z-index:3;right:54px;top:58px;display:flex;flex-direction:column;gap:0;text-align:right;color:#F7F4EC;}
+  .l2 .stat-row div{padding:10px 0;border-bottom:1px solid rgba(247,244,236,.16);}
+  .l2 .stat-row b{display:block;font-family:"Fraunces VF",serif;font-size:26px;font-weight:440;line-height:1;color:#F7F4EC;}
+  .l2 .stat-row span{display:block;font-size:7px;letter-spacing:.17em;text-transform:uppercase;color:rgba(240,244,233,.5);margin-top:4px;font-weight:650;}
+  .l2 .credit{position:absolute;z-index:3;right:56px;bottom:42px;font-size:7px;letter-spacing:.08em;color:rgba(240,244,233,.4);}
+
+  /* ── L3 two plates ─────────────────────────── */
+  .l3 .hero{display:grid;grid-template-columns:.88fr 1.12fr;gap:40px;padding:0 46px 0 64px;}
+  .l3 .copy{align-self:center;padding-bottom:24px;max-width:470px;}
+  .l3 .eyebrow{margin-bottom:20px;}
+  .l3 .h1{font-size:76px;line-height:.93;}
+  .l3 .body{margin-top:20px;max-width:360px;}
+  .l3 .actions{margin-top:26px;}
+  .l3 .meta{margin-top:28px;}
+  .l3 .gallery{position:relative;height:100%;display:flex;align-items:center;justify-content:flex-end;padding:20px 0;}
+  .l3 .big{position:relative;width:68%;height:88%;overflow:hidden;border-radius:150px 150px 5px 5px;background:#1B3325;}
+  .l3 .big img{width:100%;height:100%;object-fit:cover;}
+  .l3 .big::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(9,24,15,.5));}
+  .l3 .small{position:absolute;left:0;bottom:62px;width:36%;height:38%;overflow:hidden;border:6px solid #F7F4EC;border-radius:4px;box-shadow:0 18px 40px -18px rgba(10,32,20,.5);}
+  .l3 .small img{width:100%;height:100%;object-fit:cover;}
+  .l3 .label{position:absolute;z-index:4;left:14px;bottom:12px;color:#F7F4EC;text-shadow:0 1px 6px rgba(0,0,0,.3);}
+  .l3 .label .sci{font-family:"Fraunces VF",serif;font-style:italic;font-size:17px;line-height:1;}
+  .l3 .label .sub{font-size:7px;letter-spacing:.15em;text-transform:uppercase;margin-top:4px;font-weight:600;opacity:.75;}
+  .l3 .small .label{left:10px;bottom:8px;}
+  .l3 .small .label .sci{font-size:12px;}
+  .l3 .small .label .sub{font-size:6px;}
+  .l3 .plate-no{position:absolute;z-index:5;top:28px;right:18px;font-size:7.5px;letter-spacing:.2em;color:#F7F4EC;font-weight:700;background:rgba(10,30,18,.3);border:1px solid rgba(255,255,255,.22);padding:6px 8px;border-radius:4px;backdrop-filter:blur(6px);}
+  .l3 .rule{position:absolute;left:-18px;top:12%;height:76%;width:1px;background:rgba(20,58,43,.14);}
+
+  .notes{display:grid;grid-template-columns:1.1fr 1.1fr 1.4fr;gap:1px;background:rgba(27,42,32,.13);border:1px solid rgba(27,42,32,.13);border-radius:10px;overflow:hidden;margin-top:12px;}
+  .note{background:rgba(255,255,255,.42);padding:14px 16px;}
+  .note span{display:block;font-size:8px;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:#7A8679;margin-bottom:5px;}
+  .note p{font-size:11.5px;line-height:1.55;color:#3C4B3F;}
+  .note p b{font-weight:650;color:#1B2A20;}
+
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;margin:0 4px 16px;}
+  .section-head .n{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#7A8679;margin-bottom:6px;}
+  .section-head h2{font-family:"Fraunces VF",Georgia,serif;font-size:29px;font-weight:480;letter-spacing:-.025em;}
+  .section-head p{font-size:12.5px;line-height:1.6;color:var(--muted);max-width:430px;}
+  .section-head p b{color:#2F3F32;font-weight:650;}
+
+  .photos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:54px;}
+  .photo{border:1px solid rgba(27,42,32,.14);border-radius:12px;overflow:hidden;background:rgba(255,255,255,.42);}
+  .photo .img{position:relative;height:190px;overflow:hidden;}
+  .photo .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+  .photo:hover .img img{transform:scale(1.04);}
+  .photo .num{position:absolute;left:9px;top:9px;font-size:8px;font-weight:750;letter-spacing:.1em;background:#F7F4EC;color:#143A2B;padding:4px 6px;border-radius:3px;}
+  .photo .best{position:absolute;right:9px;bottom:9px;font-size:7px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(20,58,43,.8);color:#F7F4EC;padding:4px 6px;border-radius:3px;backdrop-filter:blur(4px);}
+  .photo .cap{padding:11px 13px 12px;}
+  .photo .cap h4{font-family:"Fraunces VF",serif;font-style:italic;font-size:15px;font-weight:500;line-height:1;}
+  .photo .cap .common{font-size:9px;color:#6B796C;margin-top:4px;}
+  .photo .cap .credit{font-size:7.5px;color:#8A9589;margin-top:8px;padding-top:7px;border-top:1px solid rgba(27,42,32,.09);line-height:1.5;}
+  .photo .cap .credit b{font-weight:600;color:#6B796C;}
+
+  .summary{display:grid;grid-template-columns:1.3fr 1fr;gap:18px;border-top:1px solid rgba(27,42,32,.18);padding-top:24px;}
+  .summary h3{font-family:"Fraunces VF",serif;font-size:23px;font-weight:480;letter-spacing:-.02em;margin-bottom:5px;}
+  .summary p{font-size:12.5px;line-height:1.65;color:#5E6A5F;max-width:660px;}
+  .summary p b{color:#24372A;font-weight:650;}
+  .recommend{border:1px solid rgba(47,112,76,.25);background:rgba(222,232,214,.55);border-radius:12px;padding:15px 17px;}
+  .recommend span{font-size:8.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:750;color:#2F704C;}
+  .recommend b{display:block;font-family:"Fraunces VF",serif;font-size:20px;font-weight:500;margin-top:4px;}
+  .recommend p{font-size:10.5px;margin-top:3px;line-height:1.55;color:#4F6454;}
+
+  @media (max-width:1100px){
+    .photos{grid-template-columns:1fr 1fr;}
+    .section-head{display:block;}
+    .section-head p{margin-top:8px;}
+    .summary{grid-template-columns:1fr;}
+  }
+  @media (max-width:680px){
+    .page{padding:22px 14px 56px;}
+    .board-head{display:block;}
+    .board-head h1{font-size:38px;}
+    .board-head p{margin-top:16px;}
+    .photos{grid-template-columns:1fr;}
+    .notes{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="board-head">
+    <div>
+      <div class="locked"><i></i>Direction A · P1 · T1 · M1 · B3</div>
+      <div class="board-kicker">FloraVision AI · Stage 03 of 08</div>
+      <h1>The first <em>impression.</em></h1>
+    </div>
+    <p>Three homepage hero layouts and four real photographs. Pick one layout and one hero image — or a pairing. <b>Everything else stays exactly as approved.</b></p>
+  </header>
+
+  <!-- LAYOUTS -->
+  <section class="concept">
+    <div class="concept-head">
+      <div class="concept-id"><div class="letter">L1</div><div><h2>Arch &amp; Specimen Card</h2><p>Refined editorial split · the stage-one idea, polished</p></div></div>
+      <span class="tag green">Balanced</span>
+    </div>
+    <div class="screen l1">
+      <div class="screen-inner">
+        <nav class="nav">
+          <div class="brand"><span class="mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9"/><path d="M12 14c0-4 3-7 8-7 0 5-3 8-8 8Z"/><path d="M12 11C12 7 9 4 4 4c0 5 3 8 8 8Z"/></svg></span>FloraVision <sup>AI</sup></div>
+          <div class="nav-links"><a class="on" href="#">Home</a><a href="#">Identify</a><a href="#">Explore</a><a href="#">Library</a><a href="#">Map</a></div>
+          <div class="nav-right"><span class="icon-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="avatar">AD</span></div>
+        </nav>
+        <div class="hero">
+          <div class="copy">
+            <div class="eyebrow"><span class="pulse"></span>AI-powered botany</div>
+            <h2 class="h1">Every leaf<br>has a <em>story.</em></h2>
+            <p class="body">Identify any plant from a single photograph, understand where it belongs, and keep every discovery in a herbarium of your own.</p>
+            <div class="actions">
+              <span class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>Scan a plant</span>
+              <span class="btn btn-ghost">Explore the atlas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </div>
+            <div class="meta"><span><b>37</b> species</span><span><b>26</b> families</span><span><b>12</b> biomes</span></div>
+          </div>
+          <div class="plate">
+            <img src="/images/hero-fern.jpg" alt="Bird's nest fern" />
+            <div class="plate-tag"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21V9"/><path d="M12 14c0-4 3-7 8-7 0 5-3 8-8 8Z"/></svg>PLATE 014 · TROPICAL HOUSE</div>
+            <div class="plate-cap">Kew Gardens<br>Living collection</div>
+            <div class="id-card">
+              <div class="id-top"><span>Identified in 1.4s</span><span class="live"><i></i>98.4% match</span></div>
+              <div class="id-row">
+                <div class="thumb"><img src="/images/plants/asplenium-nidus.jpg" alt="" /></div>
+                <div><div class="id-name">Asplenium nidus</div><div class="id-common">Bird's-nest fern · Aspleniaceae</div></div>
+                <div class="conf"><b>98</b><span>%</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span>Feel</span><p>A <b>balanced, trustworthy first screen</b>. The arch is the signature; the floating specimen card shows the product before you scroll.</p></div>
+      <div class="note"><span>Best photograph</span><p><b>Fern (F2)</b> or Monstera (F1). A tall vertical crop works best; avoid busy centres behind the card.</p></div>
+      <div class="note"><span>Trade-off</span><p>The safest and most legible of the three. Slightly less cinematic than L2, but the strongest foundation for the rest of the site and the easiest to make excellent on mobile.</p></div>
+    </div>
+  </section>
+
+  <section class="concept">
+    <div class="concept-head">
+      <div class="concept-id"><div class="letter">L2</div><div><h2>Framed Full-Bleed</h2><p>One photograph, edge to edge, with an editorial overlay</p></div></div>
+      <span class="tag">Most dramatic</span>
+    </div>
+    <div class="screen l2">
+      <div class="screen-inner">
+        <nav class="nav">
+          <div class="brand"><span class="mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9"/><path d="M12 14c0-4 3-7 8-7 0 5-3 8-8 8Z"/><path d="M12 11C12 7 9 4 4 4c0 5 3 8 8 8Z"/></svg></span>FloraVision <sup>AI</sup></div>
+          <div class="nav-links"><a class="on" href="#">Home</a><a href="#">Identify</a><a href="#">Explore</a><a href="#">Library</a><a href="#">Map</a></div>
+          <div class="nav-right"><span class="icon-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="avatar">AD</span></div>
+        </nav>
+        <div class="hero">
+          <div class="frame">
+            <img src="/images/hero-monstera.jpg" alt="Monstera leaves" />
+            <div class="copy">
+              <div class="eyebrow"><span class="pulse"></span>The living collection</div>
+              <h2 class="h1">Every leaf<br>has a <em>story.</em></h2>
+              <p class="body">Identify any plant from a single photograph, understand where it belongs, and keep every discovery in a herbarium of your own.</p>
+              <div class="actions">
+                <span class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>Scan a plant</span>
+                <span class="btn btn-ghost">Explore the atlas</span>
+              </div>
+            </div>
+            <div class="stat-row">
+              <div><b>37</b><span>species</span></div>
+              <div><b>26</b><span>families</span></div>
+              <div><b>12</b><span>biomes</span></div>
+            </div>
+            <div class="specimen-bar">
+              <div class="thumb"><img src="/images/plants/monstera-deliciosa.jpg" alt="" /></div>
+              <div><div class="sci">Monstera adansonii</div><div class="sub">Swiss cheese vine · Araceae</div></div>
+              <div class="score"><span>confidence</span><b>98%</b></div>
+            </div>
+            <div class="credit">Monstera · photo by avocat · CC BY · iNaturalist</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span>Feel</span><p>An <b>immersive, gallery-like opening</b>. The photograph sets the mood immediately; the cream frame keeps it feeling editorial rather than techy.</p></div>
+      <div class="note"><span>Best photograph</span><p><b>Monstera (F1)</b> for depth, or Banana flower (F4) for drama. Needs a dark area on the left for text.</p></div>
+      <div class="note"><span>Trade-off</span><p>The most memorable hero, but overlay text must always pass contrast. Mobile needs the photo cropped to a portrait focal area, so we would choose the crop carefully.</p></div>
+    </div>
+  </section>
+
+  <section class="concept">
+    <div class="concept-head">
+      <div class="concept-id"><div class="letter">L3</div><div><h2>Two-Plate Botanical</h2><p>Two photographs, layered like plates in a field book</p></div></div>
+      <span class="tag">Most characterful</span>
+    </div>
+    <div class="screen l3">
+      <div class="screen-inner">
+        <nav class="nav">
+          <div class="brand"><span class="mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21V9"/><path d="M12 14c0-4 3-7 8-7 0 5-3 8-8 8Z"/><path d="M12 11C12 7 9 4 4 4c0 5 3 8 8 8Z"/></svg></span>FloraVision <sup>AI</sup></div>
+          <div class="nav-links"><a class="on" href="#">Home</a><a href="#">Identify</a><a href="#">Explore</a><a href="#">Library</a><a href="#">Map</a></div>
+          <div class="nav-right"><span class="icon-btn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span><span class="avatar">AD</span></div>
+        </nav>
+        <div class="hero">
+          <div class="copy">
+            <div class="eyebrow"><span class="pulse"></span>A field guide for everyone</div>
+            <h2 class="h1">Every leaf<br>has a <em>story.</em></h2>
+            <p class="body">One photograph is enough. Learn the name, the family and the folklore — then pin it to the map where you found it.</p>
+            <div class="actions"><span class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l2-3h6l2 3h3v13H4z"/><circle cx="12" cy="13" r="4"/></svg>Scan a plant</span><span class="btn btn-ghost">Browse 37 species</span></div>
+            <div class="meta"><span><b>37</b> species</span><span><b>26</b> families</span><span><b>12</b> biomes</span></div>
+          </div>
+          <div class="gallery">
+            <div class="rule"></div>
+            <div class="big">
+              <img src="/images/plants/hibiscus-rosa-sinensis.jpg" alt="Hibiscus flower" />
+              <span class="plate-no">PLATE 022</span>
+              <div class="label"><div class="sci">Hibiscus rosa-sinensis</div><div class="sub">Chinese hibiscus · Malvaceae</div></div>
+            </div>
+            <div class="small">
+              <img src="/images/hero-fern.jpg" alt="Bird's nest fern" />
+              <div class="label"><div class="sci">Asplenium nidus</div><div class="sub">Bird's-nest fern</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="notes">
+      <div class="note"><span>Feel</span><p>A <b>collector's page</b>: two plates, specimen labels and a strong sense of place. Feels less like software and more like a botanical publication.</p></div>
+      <div class="note"><span>Best photograph</span><p><b>Hibiscus (F3)</b> as the large plate + Fern (F2) as the small detail. The colour contrast gives the page a focal point.</p></div>
+      <div class="note"><span>Trade-off</span><p>Distinctive and rich, but the busiest option. On mobile the two plates need to collapse to one clean image, so the layered effect is desktop-only.</p></div>
+    </div>
+  </section>
+
+  <!-- PHOTOS -->
+  <section>
+    <div class="section-head">
+      <div><div class="n">Hero photograph</div><h2>Four real candidates</h2></div>
+      <p>All are real, species-verified observations under <b>CC BY, CC BY-SA or CC0</b>. We will ship the full attribution in the site credits.</p>
+    </div>
+    <div class="photos">
+      <article class="photo">
+        <div class="img"><img src="/images/hero-monstera.jpg" alt="Monstera leaves" /><span class="num">F1</span><span class="best">Best with L2</span></div>
+        <div class="cap"><h4>Monstera adansonii</h4><div class="common">Swiss cheese vine · Araceae</div><div class="credit">Photo: <b>avocat</b> · CC BY · iNaturalist</div></div>
+      </article>
+      <article class="photo">
+        <div class="img"><img src="/images/hero-fern.jpg" alt="Bird's nest fern" /><span class="num">F2</span><span class="best">Best with L1</span></div>
+        <div class="cap"><h4>Asplenium nidus</h4><div class="common">Bird's-nest fern · Aspleniaceae</div><div class="credit">Photo: <b>iNaturalist contributor</b> · CC0</div></div>
+      </article>
+      <article class="photo">
+        <div class="img"><img src="/images/plants/hibiscus-rosa-sinensis.jpg" alt="Hibiscus flower" /><span class="num">F3</span><span class="best">Best with L3</span></div>
+        <div class="cap"><h4>Hibiscus rosa-sinensis</h4><div class="common">Chinese hibiscus · Malvaceae</div><div class="credit">Photo: <b>alessandradalia</b> · CC BY-SA · iNaturalist</div></div>
+      </article>
+      <article class="photo">
+        <div class="img"><img src="/images/hero-banana.jpg" alt="Banana flower and fruit" /><span class="num">F4</span><span class="best">Best with L2</span></div>
+        <div class="cap"><h4>Musa paradisiaca</h4><div class="common">Banana · Musaceae</div><div class="credit">Photo: <b>Michael Meiring</b> · CC BY · iNaturalist</div></div>
+      </article>
+    </div>
+  </section>
+
+  <div class="summary">
+    <div>
+      <h3>How to answer</h3>
+      <p>Pick a layout and a photograph, for example <b>“L1 + F2”</b>. If you want to see a different pairing, say so and I will render it before we build. The rest of the homepage — how it flows into the scanner, encyclopedia and map — comes next.</p>
+    </div>
+    <div class="recommend">
+      <span>My recommendation</span>
+      <b>L1 + F2</b>
+      <p>The arch layout showcases the product and the photograph; the sunlit fern is the warmest, most inviting image and stays readable behind the specimen card on both desktop and mobile.</p>
+    </div>
+  </div>
+
+</div>
+<script>
+  const fit = () => document.querySelectorAll('.screen').forEach(s => {
+    const inner = s.querySelector('.screen-inner');
+    if (!inner) return;
+    const scale = s.clientWidth / 1200;
+    inner.style.transform = `scale(${scale})`;
+    s.style.height = `${740 * scale}px`;
+  });
+  window.addEventListener('resize', fit);
+  fit();
+</script>
+</body>
+</html>

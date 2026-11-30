@@ -1,0 +1,270 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/inter";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --paper: 247 246 239;
+    --ink: 29 48 37;
+    color-scheme: light;
+  }
+
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+    background-image:
+      radial-gradient(1200px 600px at 85% -10%, rgba(220, 233, 216, 0.55), transparent 65%),
+      radial-gradient(900px 500px at -10% 20%, rgba(220, 233, 216, 0.35), transparent 60%);
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: #dce9d8;
+    color: #173c2c;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display text-forest;
+    font-variation-settings: "SOFT" 40, "WONK" 1;
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #2f704c;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
+
+  img {
+    @apply select-none;
+  }
+
+  /* Slim, botanical scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(47, 112, 76, 0.25);
+    border-radius: 99px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(47, 112, 76, 0.45);
+    background-clip: content-box;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1260px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-botanical;
+  }
+
+  .display {
+    font-family: "Fraunces Variable", Fraunces, Georgia, serif;
+    font-variation-settings: "SOFT" 45, "WONK" 1;
+    letter-spacing: -0.025em;
+  }
+
+  .hairline {
+    @apply border-t border-forest/10;
+  }
+
+  .card-surface {
+    @apply rounded-3xl border border-forest/10 bg-paper shadow-soft;
+  }
+
+  .field {
+    @apply w-full rounded-2xl border border-forest/15 bg-paper px-4 py-3 text-[15px] text-ink placeholder:text-moss/60 transition focus:border-botanical focus:outline-none focus:ring-4 focus:ring-botanical/10;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-forest/[0.12] bg-paper px-3 py-1.5 text-[12.5px] font-medium text-forest transition hover:border-botanical/40 hover:bg-sage/40;
+  }
+
+  .chip-active {
+    @apply border-forest bg-forest text-cream hover:border-forest hover:bg-forest;
+  }
+
+  .link-underline {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .link-underline:hover {
+    background-size: 100% 1px;
+  }
+
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ── Leaflet / discovery map ─────────────────────────────── */
+.leaflet-container {
+  position: relative;
+  z-index: 0;
+  height: 100%;
+  width: 100%;
+  background: #dce9d8;
+  font-family: "Inter Variable", Inter, system-ui, sans-serif;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 14px;
+  background: #fcfbf6;
+  color: #1d3025;
+  box-shadow: 0 12px 30px -12px rgba(23, 60, 44, 0.45);
+}
+
+.leaflet-popup-content {
+  margin: 10px 12px;
+  line-height: 1.35;
+}
+
+.leaflet-popup-tip {
+  background: #fcfbf6;
+}
+
+.leaflet-control-attribution {
+  font-size: 9px !important;
+  background: rgba(247, 246, 239, 0.85) !important;
+}
+
+.leaflet-bar a {
+  color: #173c2c !important;
+  border-color: rgba(23, 60, 44, 0.12) !important;
+}
+
+.fv-marker-wrap {
+  background: transparent;
+  border: none;
+}
+
+.fv-marker {
+  position: relative;
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: #2f704c;
+  border: 2px solid #f7f6ef;
+  box-shadow: 0 3px 8px rgba(23, 60, 44, 0.45);
+  transition: transform 0.2s ease;
+}
+
+.fv-marker > span {
+  position: absolute;
+  inset: 6px;
+  border-radius: 50%;
+  background: #f7f6ef;
+}
+
+.fv-marker--favourite {
+  background: #a9553a;
+}
+
+.fv-marker--place {
+  background: #b99546;
+  width: 20px;
+  height: 20px;
+}
+
+.fv-marker--place > span {
+  inset: 5px;
+}
+
+.fv-marker--user {
+  background: #a9553a;
+  box-shadow: 0 0 0 6px rgba(169, 85, 58, 0.18), 0 3px 8px rgba(23, 60, 44, 0.4);
+}
+
+.leaflet-marker-icon:hover .fv-marker {
+  transform: rotate(-45deg) scale(1.12);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+    mix-blend-mode: multiply;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.8s cubic-bezier(0.22, 0.61, 0.36, 1), transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
